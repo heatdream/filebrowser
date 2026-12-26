@@ -120,7 +120,7 @@ export default {
   width: 1.125rem;
   left: 0.1875rem;
   bottom: 0.1875rem;
-  background-color: var(--surfacePrimary);
+  background-color: var(--switch-knob-bg);
   border-radius: var(--radius-full);
   transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
 }
@@ -154,8 +154,5 @@ input:disabled + .slider {
 
 input:disabled:checked + .slider {
   background-color: color-mix(in srgb, var(--primaryColor) 45%, var(--surfaceSecondary));
-}
-:global(.dark-mode) .slider::before {
-  background-color: var(--textPrimary);
 }
 </style>
