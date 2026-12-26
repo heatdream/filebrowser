@@ -584,11 +584,13 @@ async function handleDrop(event: Event) {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 0 0.25em;
+  padding: 0 var(--space-1, 0.25rem);
+  background: var(--background);
+  color: var(--textPrimary);
 }
 
 .listing-view-root:has(.listing-items:is(.list, .compact)) {
-  padding: 0 0.75em;
+  padding: 0 var(--space-3, 0.75rem);
 }
 
 .font-size-large h2 {
@@ -632,24 +634,24 @@ async function handleDrop(event: Event) {
   inset: 0;
   bottom: 2.5em;
   z-index: 50;
-  border: 0.2em dashed var(--primaryColor);
-  background: rgb(0 0 0 / 30%);
-  backdrop-filter: blur(2px);
-  border-radius: var(--borderRadius);
+  border: 2px dashed color-mix(in srgb, var(--primaryColor) 65%, var(--divider));
+  background: color-mix(in srgb, var(--surfacePrimary) 92%, transparent);
+  border-radius: var(--radius-md, 0.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  box-shadow: var(--primaryColor) 0 0 1em;
+  box-shadow: var(--elevation-1);
 }
 
 .drop-indicator-content {
   text-align: center;
   color: var(--textPrimary);
-  font-size: 1.5em;
+  font-size: 1.25em;
 }
 
 .drop-indicator-content i {
-  font-size: 4em;
+  font-size: 3em;
+  color: var(--primaryColor);
 }
 </style>

@@ -83,7 +83,7 @@ const barStatus = computed<BarStatus>(() => {
 }
 
 .quota-folder-bar__progress--disabled :deep(.vue-simple-progress-text) {
-  color: #5a5a5a;
+  color: var(--textSecondary);
   font-weight: 600;
   letter-spacing: 0.02em;
 }

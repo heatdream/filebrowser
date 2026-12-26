@@ -871,10 +871,10 @@ defineExpose({ save });
 .editor-toolbar {
   display: flex;
   align-items: center;
-  background: var(--background);
+  background: var(--surfacePrimary);
   gap: 0.15em;
   padding: 0.35em 0;
-  border-bottom: 1px solid var(--alt-background);
+  border-bottom: 1px solid var(--divider);
   flex-shrink: 0;
   overflow: auto hidden;
   scrollbar-width: none;
@@ -890,10 +890,22 @@ defineExpose({ save });
   flex-shrink: 0;
   border: none;
   background: transparent;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-sm);
   color: var(--textPrimary);
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    opacity var(--motion-fast) var(--ease-standard);
+}
+
+.editor-toolbar-btn:hover:not(:disabled) {
+  background: var(--hoverOverlay);
+}
+
+.editor-toolbar-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .md-toolbar-group {
@@ -909,8 +921,8 @@ defineExpose({ save });
   z-index: 1;
   align-items: center;
   flex-shrink: 0;
-  background: var(--background);
-  border-right: 1px solid var(--alt-background);
+  background: var(--surfacePrimary);
+  border-right: 1px solid var(--divider);
   padding: 0.25em;
   margin: -0.35em 0;
 }
@@ -918,7 +930,7 @@ defineExpose({ save });
 .editor-toolbar-sticky--right {
   right: -1px;
   padding-right: calc(0.25em + 1px);
-  border-left: 1px solid var(--alt-background);
+  border-left: 1px solid var(--divider);
   border-right: none;
 }
 
@@ -930,9 +942,9 @@ defineExpose({ save });
   transform: translateX(-50%);
   width: 1.4em;
   height: 0.5em;
-  border-radius: 0.2em;
-  background-color: var(--alt-background);
-  box-shadow: inset 0 0 0 1px var(--alt-background);
+  border-radius: var(--radius-sm);
+  background-color: var(--divider);
+  box-shadow: inset 0 0 0 1px var(--divider);
   cursor: pointer;
 }
 
@@ -968,7 +980,9 @@ defineExpose({ save });
 
 .toolbar-icon-enter-active,
 .toolbar-icon-leave-active {
-  transition: opacity 0.12s ease, transform 0.12s ease;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
 }
 
 .toolbar-icon-enter-from,

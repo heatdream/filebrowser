@@ -109,7 +109,7 @@ const mediaTypeOptions = computed(() => [
   gap: 0.5em;
   align-items: flex-start;
   justify-content: center;
-  margin-bottom: 0.5em;
+  margin-bottom: var(--space-2);
 }
 
 .search-filter-dropdowns :deep(.expand-dropdown) {

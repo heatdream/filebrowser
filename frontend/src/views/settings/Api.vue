@@ -210,7 +210,7 @@ export default {
 }
 
 .permissions-placeholder {
-  color: #888;
+  color: var(--textSecondary);
   /* Styling for the placeholder text */
 }
 
@@ -220,10 +220,11 @@ export default {
   top: 100%;
   /* Position the popup below the cell */
   left: 0;
-  background-color: white;
-  border: 1px solid #ccc;
-  padding: 8px;
-  box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
+  background-color: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  box-shadow: var(--elevation-2);
   z-index: 10;
   width: max-content;
 }

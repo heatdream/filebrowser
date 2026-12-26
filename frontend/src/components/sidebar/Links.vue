@@ -793,8 +793,8 @@ a.sidebar-link-button {
 }
 
 .realtime-pulse.ready>.pulse {
-  fill: #21d721;
-  stroke: #21d721;
+  fill: var(--icon-green);
+  stroke: var(--icon-green);
 }
 
 .realtime-pulse.danger>.pulse {
@@ -844,7 +844,7 @@ a.sidebar-link-button {
 }
 
 .realtime-pulse.ready>.center {
-  fill: #21d721;
+  fill: var(--icon-green);
 }
 
 .realtime-pulse.danger>.center {

@@ -911,16 +911,16 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onEscapeKey, true)
 #context-menu {
   position: absolute;
   z-index: 1000;
-  background-color: var(--background);
+  background-color: var(--surfacePrimary);
   max-width: 20em;
   min-width: 13em;
-  min-height: 4em;
+  min-height: 2rem;
   max-height: calc(100dvh - 16px);
   height: auto;
   display: flex;
   flex-direction: column;
-  border-radius: var(--borderRadius);
-  padding: 0.5em;
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0.375rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   transform-origin: top left;
@@ -997,6 +997,10 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onEscapeKey, true)
   align-items: center;
   justify-content: flex-start;
   flex-shrink: 0;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm, 0.25rem);
+  font-size: var(--text-md, 0.875rem);
 }
 
 .context-menu-header {

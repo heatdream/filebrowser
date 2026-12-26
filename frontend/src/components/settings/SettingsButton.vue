@@ -63,7 +63,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   width: 100%;
 }
 
@@ -87,6 +87,6 @@ export default {
 }
 
 .settings-button.disabled .toggle-name {
-  color: #999;
+  color: var(--textSecondary);
 }
 </style>

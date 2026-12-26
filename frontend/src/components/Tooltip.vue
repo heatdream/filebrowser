@@ -102,11 +102,14 @@ watch(
 <style>
 .floating-tooltip {
   position: fixed;
-  padding: 0.5em;
-  background-color: var(--alt-background);
+  padding: 0.4em 0.6em;
+  background-color: var(--surfacePrimary);
   color: var(--textPrimary);
-  border-radius: var(--borderRadius);
-  box-shadow: 0 0.25em 1em rgb(0 0 0 / 20%);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-2);
+  font-size: 0.8rem;
+  line-height: var(--line-normal);
   z-index: 9999;
   pointer-events: none;
   max-width: 20em;
@@ -119,6 +122,7 @@ watch(
   padding: 0;
   max-width: min(28em, 90vw);
   white-space: normal;
+  font-size: var(--text-sm);
 }
 
 .floating-tooltip.pointer-enabled {

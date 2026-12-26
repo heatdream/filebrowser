@@ -226,8 +226,8 @@ export default {
 #sidebar {
   display: flex;
   flex-direction: column;
-  padding: 1em;
-  width: 20em;
+  padding: 0.75rem;
+  width: 18em;
   position: fixed;
   left: 0;
   z-index: 4;
@@ -236,9 +236,9 @@ export default {
   /* `translate` slides on the compositor; animating `left`/`width` re-lays out every frame. */
   transition: translate 0.22s cubic-bezier(0.2, 0, 0, 1), z-index 0s linear 0.11s;
   top: var(--header-height);
-  padding-bottom: 4em;
-  background-color: var(--panel-bg);
-  backdrop-filter: var(--panel-blur);
+  padding-bottom: 4rem;
+  background-color: var(--surfacePrimary);
+  border-right: 1px solid var(--divider);
   will-change: translate;
   backface-visibility: hidden;
   isolation: isolate;

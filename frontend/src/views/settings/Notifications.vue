@@ -192,7 +192,7 @@ export default {
 }
 
 .item {
-  padding: 1em;
+  padding: 0.65em 1em;
 }
 
 .notifications-history {
@@ -250,8 +250,10 @@ export default {
 }
 
 .notification-item {
-  border-radius: var(--borderRadius);
-  color: #fff;
+  border-radius: var(--radius-md);
+  background: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  color: var(--textPrimary);
   position: relative;
   width: 100%;
   height: auto;
@@ -275,8 +277,8 @@ export default {
 }
 
 .notification-message {
-  color: white;
-  padding: 1em;
+  color: var(--textPrimary);
+  padding: 0.65em 0.75em;
   flex: 1;
   overflow-wrap: break-word;
   user-select: text;
@@ -297,25 +299,37 @@ export default {
 }
 
 .notification-buttons .button {
-  color: white !important;
-  border-color: rgb(255 255 255 / 30%);
+  color: var(--primaryColor);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--primaryColor) 35%, var(--divider));
 }
 
 .notification-buttons .button:hover {
-  background: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 50%);
+  background: var(--hoverOverlay);
 }
 
 .notification-item.success {
-  background: var(--primaryColor);
+  border-color: color-mix(in srgb, var(--icon-green) 40%, var(--divider));
 }
 
 .notification-item.error {
-  background: var(--red);
+  border-color: color-mix(in srgb, var(--icon-red) 40%, var(--divider));
 }
 
 .notification-item.action {
-  background: var(--primaryColor);
+  border-color: color-mix(in srgb, var(--primaryColor) 40%, var(--divider));
+}
+
+.notification-item.success .notification-icon {
+  color: var(--icon-green);
+}
+
+.notification-item.error .notification-icon {
+  color: var(--icon-red);
+}
+
+.notification-item.action .notification-icon {
+  color: var(--primaryColor);
 }
 
 .notification-metadata {
@@ -337,7 +351,6 @@ export default {
 }
 
 .notification-type {
-  text-transform: uppercase;
   font-weight: 500;
 }
 

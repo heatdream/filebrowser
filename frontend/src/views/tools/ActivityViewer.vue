@@ -2168,6 +2168,11 @@ export default {
   color: var(--textSecondary);
 }
 
+.results-table-scroll :deep(.settings-table thead th) {
+  position: sticky;
+  top: 0;
+}
+
 .results-stats {
   display: flex;
   flex-wrap: wrap;
@@ -2316,27 +2321,32 @@ export default {
 }
 
 .results-table-scroll :deep(.event-type-badge--delete) {
-  background: rgb(244 67 54 / 20%);
-  color: #c62828;
+  background: color-mix(in srgb, var(--icon-red) 14%, var(--surfacePrimary));
+  border-color: color-mix(in srgb, var(--icon-red) 35%, transparent);
+  color: var(--icon-red);
 }
 
 .results-table-scroll :deep(.event-type-badge--create) {
-  background: rgb(33 150 243 / 18%);
-  color: #1565c0;
+  background: color-mix(in srgb, var(--icon-blue) 14%, var(--surfacePrimary));
+  border-color: color-mix(in srgb, var(--icon-blue) 35%, transparent);
+  color: var(--icon-blue);
 }
 
 .results-table-scroll :deep(.event-type-badge--change) {
-  background: rgb(255 193 7 / 24%);
-  color: #f57f17;
+  background: color-mix(in srgb, var(--icon-orange) 14%, var(--surfacePrimary));
+  border-color: color-mix(in srgb, var(--icon-orange) 35%, transparent);
+  color: var(--icon-orange);
 }
 
 .results-table-scroll :deep(.event-type-badge--auth) {
-  background: rgb(156 39 176 / 18%);
-  color: #7b1fa2;
+  background: color-mix(in srgb, var(--icon-violet) 14%, var(--surfacePrimary));
+  border-color: color-mix(in srgb, var(--icon-violet) 35%, transparent);
+  color: var(--icon-violet);
 }
 
 .results-table-scroll :deep(.event-type-badge--default) {
-  background: rgb(128 128 128 / 12%);
+  background: var(--surfaceSecondary);
+  border-color: var(--divider);
   color: var(--textSecondary);
 }
 
@@ -2356,11 +2366,10 @@ export default {
   height: 440px;
   padding: 1.25rem 1.5rem 1rem;
   border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
   background: var(--surfacePrimary);
   color: var(--textPrimary);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 4%),
-    0 6px 20px rgb(0 0 0 / 6%);
+  box-shadow: var(--elevation-1);
   overflow: hidden;
 }
 

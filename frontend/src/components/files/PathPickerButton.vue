@@ -173,13 +173,32 @@ export default {
   justify-content: flex-start;
   max-width: 100%;
   min-width: 0;
+  min-height: var(--control-height-sm, 1.875rem);
+  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
   overflow-wrap: break-word;
   box-sizing: border-box;
+  background: var(--surfaceSecondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md, 0.5rem);
+  box-shadow: none;
+  color: var(--textPrimary);
+  font-size: var(--text-sm, 0.8125rem);
+  line-height: var(--line-tight, 1.25);
+  transition:
+    background-color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    color var(--motion-fast, 120ms) var(--ease-standard, ease);
+}
+
+.unified-path-picker:hover:not(:disabled) {
+  background: var(--hoverOverlay);
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, var(--divider));
+  color: var(--textPrimary);
 }
 
 /* .button removes the outline, so keyboard focus needs its own indicator. */
 .unified-path-picker:focus-visible {
-  outline: 2px solid var(--primaryColor);
-  outline-offset: 2px;
+  outline: var(--focus-ring, 2px solid var(--primaryColor));
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 </style>

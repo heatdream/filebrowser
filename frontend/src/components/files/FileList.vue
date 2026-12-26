@@ -759,14 +759,40 @@ defineExpose({ items, path, source, fillOptions, jumpTo });
   --listing-col-modified: 8.5rem;
 }
 
+/* Path display: compact neutral control */
+.sticky-header > .searchContext.button {
+  display: block;
+  min-height: var(--control-height-sm, 1.875rem);
+  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
+  background: var(--surfaceSecondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md, 0.5rem);
+  box-shadow: none;
+  color: var(--textPrimary);
+  font-size: var(--text-sm, 0.8125rem);
+  line-height: var(--line-tight, 1.25);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--motion-fast, 120ms) var(--ease-standard, ease);
+}
+
+.sticky-header > .searchContext.button:hover:not(:disabled) {
+  background: var(--hoverOverlay);
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, var(--divider));
+  color: var(--textPrimary);
+}
+
 /* a bit of padding after the column inset */
 .sticky-header :deep(.listing-item-header.desktop-view) {
   padding-right: calc(var(--listing-col-gap) + 0.5em);
 }
 
 .sticky-header :deep(.listing-item-header i) {
-  font-size: 1.2em;
-  margin-left: 0.1em;
+  font-size: 1em;
+  margin-inline-start: 0.2em;
 }
 
 /* File picker specific: make non-link items interactive */
@@ -776,19 +802,25 @@ defineExpose({ items, path, source, fillOptions, jumpTo });
 
 /* Current file (quick jump) */
 .listing-items :deep(.listing-item.current-item) {
-  background: var(--primaryColor) !important;
-  color: #fff !important;
+  background: var(--selectedOverlay) !important;
+  color: var(--textPrimary) !important;
+  box-shadow: inset 3px 0 0 var(--primaryColor);
+}
+
+body.rtl .listing-items :deep(.listing-item.current-item) {
+  box-shadow: inset -3px 0 0 var(--primaryColor);
 }
 
 /* Item that opened the context menu */
 .listing-items :deep(.listing-item.context-item) {
-  background: color-mix(in srgb, var(--primaryColor) 25%, transparent) !important;
+  background: var(--accent-subtle) !important;
+  color: var(--textPrimary) !important;
 }
 
-/* Highlight selected items with primary color */
+/* Highlight selected items with the shared selection surface */
 .listing-items :deep(.listing-item.activebutton) {
-  background: var(--primaryColor) !important;
-  color: #fff !important;
+  background: var(--selectedOverlay) !important;
+  color: var(--textPrimary) !important;
 }
 
 .sticky-header {
@@ -799,8 +831,10 @@ defineExpose({ items, path, source, fillOptions, jumpTo });
   flex-direction: column;
   padding: 0.5em 0 0;
   margin-bottom: 0.5em;
-  backdrop-filter: blur(8px);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  background: var(--surfacePrimary);
+  transition:
+    transform var(--motion-base, 180ms) var(--ease-standard, ease),
+    opacity var(--motion-base, 180ms) var(--ease-standard, ease);
 }
 
 .sticky-header.header-hidden {

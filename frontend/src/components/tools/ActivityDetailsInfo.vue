@@ -48,7 +48,7 @@ export default {
 <style scoped>
 .activity-details-table :deep(thead th),
 .activity-details-table :deep(tbody td) {
-  padding: 0.5em;
+  padding: 0.4em 0.55em;
 }
 
 .activity-details-table :deep(tbody td:first-child) {

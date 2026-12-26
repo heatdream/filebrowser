@@ -801,16 +801,16 @@ export default {
 <style scoped>
 /* Floating window base styles */
 .floating-window {
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-lg, 0.75rem);
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 6;
-  max-width: 40em;
-  width: 90%;
-  max-height: 80vh;
-  animation: .1s show forwards;
+  z-index: 1100;
+  max-width: 36rem;
+  width: calc(100% - 2rem);
+  max-height: 82vh;
+  animation: var(--motion-base, 180ms) show forwards;
   display: flex !important;
   flex-direction: column;
   overflow: hidden;
@@ -843,11 +843,9 @@ export default {
 .floating-window > :deep(.card-content) {
   position: relative;
   z-index: 1;
-  padding: 0.5em;
-  padding-top: 3.5em;
-  padding-bottom: 3.5em;
-  margin-top: 1px;
-  margin-bottom: 1px;
+  padding: 1rem 1.25rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
   flex: 1 1 auto;
   overflow: auto;
   min-height: 0;
@@ -878,19 +876,17 @@ export default {
   right: 0;
   display: flex;
   justify-content: flex-end;
-  padding: 0.5em;
-  height: 3em;
-  gap: 0.25em;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  height: 3.25rem;
+  gap: 0.25rem;
+  background: var(--surfacePrimary);
+  border-top: 1px solid var(--divider);
 }
 
 .floating-window :deep(.prompt-taskbar) {
-  background-color: var(--panel-bg);
-  backdrop-filter: var(--panel-blur);
-}
-
-.floating-window :deep(.card-actions) {
-  backdrop-filter: blur(12px);
-  background-color: transparent;
+  background-color: var(--surfacePrimary);
+  border-bottom: 1px solid var(--divider);
 }
 
 .floating-window.is-dragging {
@@ -915,9 +911,8 @@ export default {
 .floating-window.blocked {
   cursor: not-allowed;
   user-select: none;
-  opacity: 0.7;
-  filter: brightness(0.90);
-  transition: opacity 0.5s, filter 0.5s;
+  opacity: 0.65;
+  transition: opacity var(--motion-base, 180ms);
 }
 
 .prompt-close {
@@ -926,15 +921,16 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2em;
-  height: 2em;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.35rem;
   padding: 0;
   border: none;
-  border-radius: 50%;
-  background: #c62828;
-  color: #fff;
+  border-radius: var(--radius-sm, 0.25rem);
+  background: transparent;
+  color: var(--textSecondary);
   cursor: pointer;
-  transition: background 0.15s, filter 0.15s;
+  transition: background var(--motion-fast, 120ms), color var(--motion-fast, 120ms);
 }
 
 .prompt-close:disabled {
@@ -943,8 +939,7 @@ export default {
 }
 
 .prompt-behind {
-  filter: brightness(0.85);
-  transition: filter 0.5s;
+  opacity: 0.94;
 }
 
 .prompt-taskbar {
@@ -957,19 +952,19 @@ export default {
   cursor: grab;
   user-select: none;
   touch-action: none;
-  transition: background 0.15s;
-  background: var(--surfaceSecondary);
-  height: 3em;
+  background: var(--surfacePrimary);
+  border-bottom: 1px solid var(--divider);
+  height: 2.75rem;
   z-index: 10;
 }
 
 .prompt-taskbar:hover {
-  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfaceSecondary, #f5f5f5));
+  background: color-mix(in srgb, var(--surfacePrimary) 92%, var(--textPrimary));
 }
 
 .prompt-taskbar.is-dragging {
   cursor: grabbing;
-  background: color-mix(in srgb, var(--primaryColor) 18%, var(--surfaceSecondary, #f5f5f5));
+  background: var(--surfacePrimary);
 }
 
 .prompt-close-right .prompt-close {
@@ -993,8 +988,8 @@ export default {
 }
 
 .prompt-close:hover {
-  background: #b71c1c;
-  filter: brightness(1.1);
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
 }
 
 .prompt-close .material-symbols {
@@ -1020,7 +1015,7 @@ export default {
 
 .prompt-title {
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

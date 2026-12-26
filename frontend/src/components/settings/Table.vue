@@ -368,76 +368,87 @@ export default {
   width: 100%;
   border-collapse: collapse;
   font-family: inherit;
-  font-size: 1em;
+  font-size: var(--text-md);
   margin: 0;
-  background: color-mix(in srgb, var(--surfacePrimary), transparent 20%);
+  background: var(--surfacePrimary);
   border: 1px solid var(--divider);
-  outline: 1px solid var(--divider);
-  outline-offset: -1px;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 0 5px rgb(0 0 0 / 5%);
+  box-shadow: var(--elevation-1);
 }
 
 .settings-table thead th,
 .settings-table tbody td {
-  padding: 0.5em;
+  padding: 0.45em 0.6em;
   vertical-align: middle;
   border-bottom: 1px solid var(--divider);
 }
 
 .settings-table thead th {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.35;
-  padding-top: 0.65em;
-  padding-bottom: 0.65em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surfacePrimary);
+  color: var(--textSecondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
 }
 
 .settings-table tr > *:first-child {
-  padding-left: 1em;
+  padding-left: 0.85em;
 }
 
 .settings-table tr > *:last-child {
-  padding-right: 1em;
+  padding-right: 0.85em;
 }
 
 body.rtl .settings-table tr > *:first-child {
   padding-left: unset;
-  padding-right: 1em;
+  padding-right: 0.85em;
 }
 
 body.rtl .settings-table tr > *:last-child {
   padding-right: unset;
-  padding-left: 1em;
+  padding-left: 0.85em;
 }
 
 .settings-table thead th.settings-table__th {
-  color: var(--primaryColor);
-  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfacePrimary) 10%);
+  color: var(--textSecondary);
+  background: var(--surfacePrimary);
   cursor: pointer;
   user-select: none;
-  position: relative;
+  position: sticky;
   padding-inline-end: 1.75em;
-  transition: background 0.1s ease;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+
+.settings-table thead th.settings-table__th:hover {
+  background: var(--hoverOverlay);
+  color: var(--textPrimary);
+}
+
+.settings-table thead th.settings-table__th--sorted-asc,
+.settings-table thead th.settings-table__th--sorted-desc {
+  color: var(--primaryColor);
 }
 
 .settings-table--loading thead th.settings-table__th {
   pointer-events: none;
 }
 
-.settings-table thead th.settings-table__th:hover {
-  background: color-mix(in srgb, var(--primaryColor) 22%, var(--surfacePrimary) 10%);
-}
-
 .settings-table thead th.settings-table__th--nosort {
-  color: var(--primaryColor);
-  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfacePrimary) 10%);
+  color: var(--textSecondary);
+  background: var(--surfacePrimary);
   cursor: default;
   user-select: auto;
 }
 
 .settings-table thead th.settings-table__th--nosort:hover {
-  background: color-mix(in srgb, var(--primaryColor) 15%, var(--surfacePrimary) 10%);
+  background: var(--surfacePrimary);
+  color: var(--textSecondary);
 }
 
 .settings-table thead th.settings-table__th--unified,
@@ -466,15 +477,15 @@ body.rtl .settings-table thead th.settings-table__th--unified {
   opacity: 1;
 }
 
-.settings-table__loading-row:hover td {
+.settings-table tbody :where(tr.settings-table__loading-row:hover) td {
   background-color: transparent;
 }
 
-.settings-table tbody tr:last-child td {
+.settings-table tbody :where(tr:last-child) td {
   border-bottom: none;
 }
 
-.settings-table tbody tr:hover td {
+.settings-table tbody :where(tr:hover) td {
   background-color: var(--hoverOverlay);
 }
 
@@ -483,13 +494,17 @@ body.rtl .settings-table thead th.settings-table__th--unified {
 }
 
 .settings-table__row--clickable:focus-visible {
-  outline: 2px solid var(--primaryColor);
+  outline: var(--focus-ring);
   outline-offset: -2px;
+}
+
+.settings-table__row--clickable:focus-visible td {
+  background-color: var(--selectedOverlay);
 }
 
 .settings-table__loading-cell {
   text-align: center;
-  padding: 2em 1em;
+  padding: 1.5em 1em;
   vertical-align: middle;
   border-bottom: none;
 }
@@ -512,7 +527,7 @@ body.rtl .settings-table thead th.settings-table__th--unified {
 
 .settings-table__empty {
   text-align: center;
-  color: var(--textSecondary, #757575);
+  color: var(--textSecondary);
   padding-top: 1rem;
   padding-bottom: 1rem;
   vertical-align: middle;

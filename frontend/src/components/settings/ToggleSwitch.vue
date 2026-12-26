@@ -218,7 +218,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .toggle-container--enforceable {
@@ -247,7 +247,7 @@ export default {
 
 .enforced-label {
   user-select: none;
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .toggle-row--enforced .enforced-label {
@@ -262,20 +262,22 @@ export default {
 }
 
 .tooltip-info-icon {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
 }
 
 .switch {
   position: relative;
   display: inline-block;
-  padding-right: 4em;
-  height: 34px;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 1.5rem;
+  padding-right: 0;
 }
 
 .switch--icon-mode {
-  width: 4em;
-  height: 34px;
+  width: 4rem;
+  height: 1.75rem;
   padding-right: 0;
   flex-shrink: 0;
 }
@@ -283,12 +285,13 @@ export default {
 .slider::before {
   position: absolute;
   content: "";
-  height: 26px;
-  width: 26px;
-  left: 6px;
-  bottom: 4px;
-  background-color: white;
-  transition: transform 0.4s;
+  height: 1.125rem;
+  width: 1.125rem;
+  left: 0.1875rem;
+  bottom: 0.1875rem;
+  background-color: var(--switch-knob-bg);
+  border-radius: 50%;
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
 }
 
 .switch--icon-mode .slider::before {
@@ -300,8 +303,11 @@ export default {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  transition: background-color 0.4s;
-  background-color: gray;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-full);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+  background-color: var(--surfaceSecondary);
 }
 
 .switch--icon-mode .slider {
@@ -322,13 +328,13 @@ export default {
 
 .switch--icon-mode .slider-icon--slot {
   flex: 1;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1;
   text-align: center;
   color: var(--textSecondary);
   opacity: 0.55;
   user-select: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: color var(--motion-fast) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard);
 }
 
 .switch--icon-mode .slider-icon--active {
@@ -336,28 +342,27 @@ export default {
   opacity: 1;
 }
 
-/* Same circular thumb as the default switch (26×26px). */
 .switch--icon-mode .slider-knob {
   position: absolute;
-  bottom: 4px;
-  left: 6px;
+  bottom: 0.25rem;
+  left: 0.25rem;
   box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  background-color: white;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--switch-knob-bg);
   border-radius: 50%;
-  transition: transform 0.4s;
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
   z-index: 2;
   transform: translateX(0);
 }
 
 .toggle-container--neutral .slider-knob,
 .toggle-container--neutral .slider::before {
-  background-color: var(--surfacePrimary);
+  background-color: var(--switch-knob-bg);
 }
 
 .switch--icon-mode input:checked + .slider .slider-knob {
-  transform: translateX(26px);
+  transform: translateX(2.25rem);
 }
 
 .switch input {
@@ -377,35 +382,29 @@ export default {
 
 input:checked + .slider {
   background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
 }
 
 input:focus-visible + .slider {
-  box-shadow: 0 0 0 2px var(--primaryColor);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 
 input:checked + .slider::before {
-  transform: translateX(26px);
+  transform: translateX(1rem);
 }
 
 .toggle-container--neutral input:checked + .slider {
   background-color: var(--surfaceSecondary);
-}
-
-.toggle-container--neutral input:focus-visible + .slider {
-  box-shadow: 0 0 0 2px var(--textSecondary);
-}
-
-.switch--icon-mode input:focus + .slider,
-.switch--icon-mode input:focus-visible + .slider {
-  box-shadow: none;
+  border-color: var(--divider);
 }
 
 .slider.round {
-  border-radius: 50px;
+  border-radius: var(--radius-full);
 }
 
 .slider.round::before {
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 .toggle-row--disabled {
@@ -414,19 +413,19 @@ input:checked + .slider::before {
 }
 
 .toggle-row--disabled .toggle-name {
-  color: #999;
+  color: var(--textSecondary);
 }
 
 .toggle-row--disabled input:disabled + .slider {
   cursor: not-allowed;
-  background-color: #ccc;
+  background-color: color-mix(in srgb, var(--surfaceSecondary) 70%, var(--divider));
 }
 
 .toggle-row--disabled input:disabled:checked + .slider {
-  background-color: #999;
+  background-color: color-mix(in srgb, var(--primaryColor) 45%, var(--surfaceSecondary));
 }
 
 .toggle-container--neutral .toggle-row--disabled input:disabled:checked + .slider {
-  background-color: #999;
+  background-color: color-mix(in srgb, var(--surfaceSecondary) 70%, var(--divider));
 }
 </style>

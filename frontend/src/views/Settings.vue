@@ -206,6 +206,8 @@ export default {
 
 .settings-views .card {
   border: var(--borderWidth) solid var(--divider);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-1);
   opacity: 1;
 }
 

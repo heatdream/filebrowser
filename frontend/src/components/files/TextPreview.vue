@@ -215,8 +215,8 @@ onBeforeUnmount(() => {
   overflow: hidden;
   box-sizing: border-box;
   /* Same background for every text kind: white in light mode, dark in dark mode */
-  background: #fff;
-  color: #24292f;
+  background: var(--surfacePrimary);
+  color: var(--textPrimary);
   /* Paint and size containment: nothing inside can draw outside the tile, and the
      tile never grows to fit its content. Also lets text scale with the tile width. */
   contain: strict;
@@ -224,8 +224,8 @@ onBeforeUnmount(() => {
 }
 
 .text-preview.text-preview--dark {
-  background: #0d1117;
-  color: #c9d1d9;
+  background: var(--background);
+  color: var(--textPrimary);
 }
 
 /* The highlight.js theme paints its own background; let the tile background show through */
@@ -261,7 +261,7 @@ onBeforeUnmount(() => {
 }
 
 .text-preview-plain {
-  font-family: SFMono-Regular, Monaco, Inconsolata, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--font-mono);
   white-space: pre-wrap;
 }
 
@@ -328,9 +328,9 @@ onBeforeUnmount(() => {
 
 .text-preview-html :deep(pre),
 .text-preview-html :deep(code) {
-  font-family: SFMono-Regular, Monaco, Inconsolata, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--font-mono);
   background: var(--background);
-  border-radius: 0.3em;
+  border-radius: var(--radius-sm);
 }
 
 .text-preview-html :deep(pre) {
@@ -352,9 +352,9 @@ onBeforeUnmount(() => {
 }
 
 .text-preview-html :deep(blockquote) {
-  border-left: 0.25em solid var(--primaryColor);
+  border-left: 2px solid var(--primaryColor);
   padding-left: 0.6em;
-  color: color-mix(in srgb, var(--textPrimary) 75%, transparent);
+  color: var(--textSecondary);
 }
 
 .text-preview-html :deep(table) {

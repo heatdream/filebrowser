@@ -480,33 +480,61 @@ export default {
 }
 
 .login-card {
-  padding: 1em;
+  padding: 1.5rem;
+  background: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  box-shadow: var(--elevation-2);
 }
 
 .login-brand {
   padding: 0;
-  padding-top: 0.5em;
   display: flex;
   place-content: center center;
   align-items: center;
 }
 
 .brand-text {
-  padding: 1em;
-  padding-top: 0.9em;
+  padding: 0.75rem 0 0.25rem;
   color: var(--textPrimary);
+  font-size: 1.1em;
+}
+
+.brand-text h3 {
+  margin: 0;
+  font-weight: 500;
 }
 
 .login-brand i {
-  font-size: 5em;
-  padding-top: 0;
-  padding-bottom: 0;
+  font-size: 3.5em;
+  padding: 0;
 }
 
 .login-icon {
-  width: 5em;
-  height: 5em;
+  width: 3.5rem;
+  height: 3.5rem;
   object-fit: contain;
+}
+
+.loginOptions .input {
+  margin-bottom: 0.5rem;
+}
+
+.loginOptions .button--block {
+  margin-bottom: 0.25rem;
+}
+
+.wrong-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 40%, transparent);
+  color: var(--textPrimary);
+  border-radius: var(--radius-md);
+  box-shadow: none;
 }
 
 .password-entry {
@@ -571,6 +599,7 @@ export default {
   align-items: center;
   overflow: hidden;
   flex-direction: column;
+  gap: 0.5rem;
 }
 
 #login {
@@ -584,7 +613,7 @@ export default {
 
 #login h1 {
   text-align: center;
-  font-size: 2.5em;
+  font-size: 2em;
   margin: .4em 0 .67em;
 }
 
@@ -593,8 +622,8 @@ export default {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  max-width: 16em;
-  width: 90%;
+  max-width: 22rem;
+  width: calc(100% - 2rem);
 }
 
 #login.recaptcha form {
@@ -616,12 +645,17 @@ export default {
 
 #login p {
   cursor: pointer;
-  text-align: right;
+  text-align: center;
   color: var(--primaryColor);
-  text-transform: lowercase;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   margin: .5rem 0;
+}
+
+#login p:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 </style>

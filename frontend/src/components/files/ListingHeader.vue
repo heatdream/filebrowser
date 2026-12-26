@@ -240,14 +240,21 @@ export default {
 .listing-item-header {
   display: flex;
   background: var(--surfacePrimary);
-  border: 1px solid var(--divider);
+  color: var(--textSecondary);
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  box-shadow: none;
   z-index: 999;
-  padding: .85em;
+  padding: 0.65rem var(--space-3, 0.75rem);
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 0 !important;
   justify-content: space-between;
   user-select: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 p {
@@ -257,6 +264,8 @@ p {
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
+  transition: color var(--motion-fast, 120ms) var(--ease-standard, ease);
 }
 
 span {
@@ -336,22 +345,26 @@ span {
 }
 
 i {
-  font-size: 1.2em;
+  font-size: 1em;
   vertical-align: middle;
-  margin-left: .1em;
+  margin-inline-start: 0.2em;
   opacity: 0;
-  transition: opacity 0.1s ease;
+  transition: opacity var(--motion-fast, 120ms) var(--ease-standard, ease);
   flex-shrink: 0;
 }
 
 .active i,
-p:hover i,
 .active:hover i {
   opacity: 1;
+  color: var(--primaryColor);
+}
+
+p:not(.active):hover i {
+  opacity: 0.65;
 }
 
 .active,
 p:hover {
-  font-weight: 700;
+  color: var(--textPrimary);
 }
 </style>

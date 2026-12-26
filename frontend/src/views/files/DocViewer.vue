@@ -245,20 +245,21 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   overflow: hidden auto;
-  background-color: #f0f2f5;
+  background-color: var(--background);
   padding: 2em;
   box-sizing: border-box;
 }
 
 .docx-page {
-  background: white;
+  background: #fff;
   width: min(8.5in, 100%);
   min-height: 11in;
   margin: 0 auto;
   padding: clamp(1em, 8vw, 1in);
-  box-shadow: 0 0 10px rgb(0 0 0 / 15%);
+  border: 1px solid var(--divider);
+  box-shadow: var(--elevation-1);
   box-sizing: border-box;
-  color: black;
+  color: #1c1c1c;
   overflow-wrap: anywhere;
 }
 
@@ -279,7 +280,7 @@ onBeforeUnmount(() => {
 
 .docx-page :deep(td),
 .docx-page :deep(th) {
-  border: 1px solid black;
+  border: 1px solid color-mix(in srgb, #1c1c1c 16%, transparent);
   padding: 0.4em 0.7em;
   vertical-align: top;
   text-align: left;
@@ -303,9 +304,9 @@ onBeforeUnmount(() => {
 .status-text {
   text-align: center;
   padding: 3em;
-  font-family: sans-serif;
-  color: #333;
-  font-size: 1.2em;
+  font-family: var(--font-sans);
+  color: var(--textSecondary);
+  font-size: var(--text-md);
 }
 
 .status-text.error {
@@ -318,6 +319,7 @@ onBeforeUnmount(() => {
   }
   .docx-page {
     min-height: 100%;
+    border: none;
     box-shadow: none;
   }
 }

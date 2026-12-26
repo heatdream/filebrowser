@@ -1,23 +1,23 @@
 :root {
-  --background: #f5f5f5;
-  --alt-background: #ddd;
-  --surfacePrimary: #ebebeb;
-  --surfaceSecondary: lightgray;
-  --textPrimary: #546e7a;
-  --textSecondary: gray;
-  --divider: rgb(176 176 176 / 50%);
-  --iconBackground: #ddd;
-  --activeWhiteIcon: gray;
+  --background: #f4f5f6;
+  --alt-background: #e8ebed;
+  --surfacePrimary: #fff;
+  --surfaceSecondary: #e1e5e8;
+  --textPrimary: #243038;
+  --textSecondary: #5d6b75;
+  --divider: rgb(26 35 43 / 14%);
+  --iconBackground: #eef1f3;
+  --activeWhiteIcon: #5d6b75;
 }
 
 .dark-mode {
-  --background: #141d24;
-  --alt-background: #283136;
-  --surfacePrimary: #20292f;
-  --surfaceSecondary: #3a4147;
+  --background: #12171b;
+  --alt-background: #1c2329;
+  --surfacePrimary: #181f24;
+  --surfaceSecondary: #2a333a;
   --divider: rgb(255 255 255 / 12%);
-  --textPrimary: rgb(255 255 255 / 87%);
+  --textPrimary: rgb(255 255 255 / 88%);
   --textSecondary: rgb(255 255 255 / 60%);
-  --iconBackground: #171718;
-  --activeWhiteIcon: white;
+  --iconBackground: #101417;
+  --activeWhiteIcon: #fff;
 }

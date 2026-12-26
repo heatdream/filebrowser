@@ -571,8 +571,8 @@ function selectResultAt(target: EventTarget | null): boolean {
   min-height: 2.5em;
   margin-top: 0;
   padding: 0.5em 1em;
-  background: var(--primaryColor);
-  color: white;
+  background: var(--surfaceSecondary);
+  color: var(--textPrimary);
   overflow-wrap: break-word;
   margin-bottom: 0 !important;
   box-sizing: border-box;
@@ -638,8 +638,8 @@ function selectResultAt(target: EventTarget | null): boolean {
   padding: 0.5em 0.75em;
   align-self: stretch;
   min-height: 0;
-  background: var(--primaryColor);
-  color: white;
+  background: var(--surfaceSecondary);
+  color: var(--textPrimary);
   box-sizing: border-box;
 }
 
@@ -684,9 +684,9 @@ function selectResultAt(target: EventTarget | null): boolean {
 }
 
 .searchContext.input {
-  background-color: var(--primaryColor) !important;
+  background-color: var(--surfaceSecondary) !important;
   border-radius: 0 !important;
-  color: white;
+  color: var(--textPrimary);
   border: unset;
   width: 25%;
   min-width: 7em;
@@ -695,13 +695,13 @@ function selectResultAt(target: EventTarget | null): boolean {
 }
 
 .searchContext.input option {
-  background: grey;
-  color: white;
+  background: var(--surfacePrimary);
+  color: var(--textPrimary);
 }
 
 .searchContext.input option:hover {
-  background: var(--primaryColor);
-  color: white;
+  background: var(--hoverOverlay);
+  color: var(--textPrimary);
 }
 
 .open-advanced-search-row {
@@ -730,13 +730,13 @@ function selectResultAt(target: EventTarget | null): boolean {
 }
 
 #results {
-  animation: slide-down 0.22s cubic-bezier(0.2, 0, 0, 1) forwards;
-  border-radius: var(--borderRadius);
+  animation: slide-down var(--motion-base) var(--ease-standard) forwards;
+  border-radius: var(--radius-md);
   border-top: none;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  border: var(--borderWidth) solid var(--surfaceSecondary);
-  box-shadow: 0 2em 50px 10px rgb(0 0 0 / 30%);
+  border: var(--borderWidth) solid var(--divider);
+  box-shadow: var(--elevation-2);
   background-color: var(--surfacePrimary);
   max-height: min(80dvh, calc(100dvh - 3.5em - var(--safe-area-top) - var(--safe-area-bottom)));
   overflow: hidden;
@@ -784,17 +784,17 @@ function selectResultAt(target: EventTarget | null): boolean {
   right: calc(2.5% + var(--safe-area-right));
   max-width: 1000px;
   margin: 0 auto;
-  animation: expand 0.22s cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation: expand var(--motion-base) var(--ease-standard) backwards;
 }
 
 .search-input-container {
-  background-color: rgb(100 100 100 / 20%);
+  background-color: var(--surfacePrimary);
   display: flex;
-  padding: 0.5em 0.75em;
-  border-radius: var(--borderRadius);
-  border-style: unset;
+  padding: 0.4em 0.75em;
+  border-radius: var(--radius-md);
+  border: var(--borderWidth) solid var(--divider);
   align-items: center;
-  height: 3em;
+  height: 2.75em;
   gap: 0.5em;
   width: 100%;
   box-sizing: border-box;
@@ -802,18 +802,18 @@ function selectResultAt(target: EventTarget | null): boolean {
 
 .search-input-container .material-symbols {
   font-size: 1.25em;
-  color: rgb(255 255 255 / 70%);
+  color: var(--textSecondary);
 }
 
 #search.active .search-input-container .material-symbols {
-  color: inherit;
+  color: var(--textSecondary);
 }
 
 #search .search-input-container input {
   border: 0;
   background-color: transparent;
   padding: 0;
-  color: var(--divider);
+  color: var(--textPrimary);
   font-size: 0.95em;
 }
 
@@ -827,7 +827,7 @@ function selectResultAt(target: EventTarget | null): boolean {
 }
 
 #search .search-input-container input::placeholder {
-  color: color-mix(in srgb, var(--divider) 50%, transparent);
+  color: var(--textSecondary);
 }
 
 #search.active .search-input-container input::placeholder {
@@ -835,13 +835,18 @@ function selectResultAt(target: EventTarget | null): boolean {
 }
 
 #search.active .search-input-container {
-  background-color: var(--background);
-  border-color: var(--surfaceSecondary);
+  background-color: var(--surfacePrimary);
+  border-color: var(--divider);
   border-style: solid;
   border-bottom-style: none;
   border-bottom-right-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
   border-width: var(--borderWidth);
+}
+
+#search.active .search-input-container:focus-within {
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 2px var(--accent-subtle);
 }
 
 #result-list p {
@@ -861,25 +866,23 @@ function selectResultAt(target: EventTarget | null): boolean {
 
 .search-entry:first-child {
   border-top: var(--borderWidth) solid var(--divider);
-  border-top-left-radius: var(--borderRadius);
-  border-top-right-radius: var(--borderRadius);
+  border-top-left-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm);
 }
 
 .search-entry:last-child {
   border-bottom: var(--borderWidth) solid var(--divider);
-  border-bottom-left-radius: var(--borderRadius);
-  border-bottom-right-radius: var(--borderRadius);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
 }
-
 
 .search-entry:hover {
   background-color: var(--hoverOverlay);
-  transform: scale(1.01);
   box-shadow: none !important;
 }
 
 .search-entry.active {
-  background-color: var(--surfacePrimary);
+  background-color: var(--selectedOverlay);
 }
 
 #search.prompt-open::after {
@@ -888,11 +891,11 @@ function selectResultAt(target: EventTarget | null): boolean {
   inset: 0;
   z-index: 10;
   background-color: var(--overlay);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-md);
 }
 
 .search-entry.current-item {
-  background-color: color-mix(in srgb, var(--primaryColor) 25%, transparent) !important;
+  background-color: var(--selectedOverlay) !important;
 }
 
 .text-container {
@@ -981,7 +984,7 @@ body.rtl #search #result ul>* {
 
 .filesize {
   background: var(--surfaceSecondary);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-sm);
   padding: 0.25em;
   padding-left: 0.5em;
   padding-right: 0.5em;
@@ -992,9 +995,10 @@ body.rtl #search #result ul>* {
 }
 
 .source-badge {
-  background: var(--primaryColor);
-  color: white;
-  border-radius: var(--borderRadius);
+  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfacePrimary));
+  border: 1px solid color-mix(in srgb, var(--primaryColor) 30%, transparent);
+  color: var(--primaryColor);
+  border-radius: var(--radius-sm);
   padding: 0.25em 0.5em;
   font-size: 0.85em;
   font-weight: 500;
@@ -1018,10 +1022,9 @@ body.rtl #search #result ul>* {
     animation: none;
   }
   .search-input-container {
-    transition: height 0.22s cubic-bezier(0.2, 0, 0, 1), background-color 0.22s ease, box-shadow 0.22s ease;
+    transition: height var(--motion-base) var(--ease-standard), background-color var(--motion-base) var(--ease-standard);
   }
   #search.active .search-input-container {
-    box-shadow: 0 0 10px rgb(0 0 0 / 10%);
     height: calc(4em + var(--safe-area-top));
     padding-top: var(--safe-area-top);
     padding-left: calc(0.75em + var(--safe-area-left));

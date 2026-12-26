@@ -105,19 +105,27 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--alt-background) !important;
+    background: color-mix(in srgb, var(--surfaceSecondary) 55%, transparent) !important;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-sm);
     color: var(--textPrimary) !important;
-    padding: 0.5em;
+    padding: 0.45em 0.65em;
     margin-top: 0.75em;
+}
+
+.settings-group-title:not(.unclickable):hover {
+    background: var(--hoverOverlay) !important;
 }
 
 .settings-group-title h3 {
     margin: 0;
     flex: 1;
+    font-size: 0.9375rem;
+    font-weight: 500;
 }
 
 .collapse-icon {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--motion-base) var(--ease-standard);
     color: var(--textSecondary);
 }
 
@@ -127,13 +135,13 @@ export default {
 
 .settings-content {
   overflow: hidden;
-  margin-top: 0.5em;
-  padding: 0 0.5em 1em;
+  margin-top: 0.35em;
+  padding: 0 0.25em 0.75em;
 }
 
 .settings-group-title.unclickable {
     cursor: default;
     user-select: none;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--motion-fast) var(--ease-standard);
 }
 </style>

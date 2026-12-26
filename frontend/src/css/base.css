@@ -1,9 +1,14 @@
 body {
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-sans, Roboto, sans-serif);
+  font-size: 0.95rem;
+  line-height: var(--line-normal, 1.45);
+  background-color: var(--background);
   padding-top: var(--header-height);
-  color: #333;
+  color: var(--textPrimary);
   overflow: initial;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider) transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.rtl {
@@ -12,7 +17,21 @@ body.rtl {
 
 * {
   box-sizing: border-box;
-  outline: 0;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring, 2px solid var(--primaryColor));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
 }
 
 a {
@@ -69,12 +88,18 @@ video {
 }
 
 .floating-window {
-  background-color: var(--background);
-  border: var(--borderWidth) solid var(--surfaceSecondary);
-  box-shadow:
-    0 1px 1px hsl(0deg 0% 0% / 7.5%),
-    0 2px 2px hsl(0deg 0% 0% / 7.5%),
-    0 4px 4px hsl(0deg 0% 0% / 7.5%),
-    0 8px 8px hsl(0deg 0% 0% / 7.5%),
-    0 16px 16px hsl(0deg 0% 0% / 7.5%);
+  background-color: var(--surfacePrimary);
+  border: var(--borderWidth) solid var(--divider);
+  box-shadow: var(--elevation-3, 0 12px 32px rgb(0 0 0 / 18%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

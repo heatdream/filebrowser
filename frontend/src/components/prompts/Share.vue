@@ -1175,7 +1175,7 @@ export default {
 
 .description {
   font-size: 0.9em;
-  color: #666;
+  color: var(--textSecondary);
   margin-top: 4px;
   margin-bottom: 8px;
 }

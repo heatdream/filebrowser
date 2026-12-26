@@ -717,7 +717,7 @@ export default {
 }
 
 .toggle-container {
-  padding: 1em;
+  padding: 0.65em 1em;
 }
 
 .size-viewer-results {
@@ -736,17 +736,17 @@ export default {
 }
 
 .error-message {
-  background: color-mix(in srgb, var(--red), transparent 90%);
+  background: color-mix(in srgb, var(--icon-red) 12%, var(--surfacePrimary));
   color: var(--icon-red);
-  padding: 1rem;
-  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
   margin-bottom: 1rem;
-  border: 1px solid color-mix(in srgb, var(--red), transparent 60%);
+  border: 1px solid color-mix(in srgb, var(--icon-red) 45%, var(--divider));
 }
 
 .stats {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   margin-bottom: 1rem;
 }
 
@@ -756,7 +756,8 @@ export default {
   width: 100%;
   height: 600px;
   background: var(--surfacePrimary);
-  border-radius: 4px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -797,7 +798,7 @@ export default {
 }
 
 .treemap-item {
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid var(--divider);
   cursor: pointer;
   transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), top 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.4s cubic-bezier(0.4, 0, 0.2, 1), height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
@@ -826,8 +827,8 @@ export default {
   height: 50% !important;
   left: 25% !important;
   top: 25% !important;
-  box-shadow: 0 8px 32px rgb(0 0 0 / 70%);
-  border: 2px solid rgb(255 255 255 / 90%);
+  box-shadow: var(--elevation-2);
+  border: 2px solid var(--surfacePrimary);
   pointer-events: auto;
 }
 
@@ -835,7 +836,7 @@ export default {
   text-align: center;
   color: white;
   font-weight: 500;
-  text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+  text-shadow: 0 1px 2px var(--overlay);
   width: 100%;
   padding: 0.5rem;
   overflow: hidden;
@@ -911,14 +912,14 @@ export default {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: white;
-  text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+  text-shadow: 0 1px 2px var(--overlay);
 }
 
 .field-value {
   font-size: 0.8rem;
   color: white;
   font-weight: 500;
-  text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+  text-shadow: 0 1px 2px var(--overlay);
   overflow-wrap: break-word;
   max-height: 3em;
   overflow: hidden;
@@ -956,7 +957,7 @@ export default {
 }
 
 .type-document {
-  background: indigo;
+  background: var(--icon-violet);
 }
 
 .type-binary {
@@ -987,8 +988,9 @@ export default {
 .legend-color {
   width: 20px;
   height: 20px;
-  border-radius: 3px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-1);
 }
 
 .empty-state {

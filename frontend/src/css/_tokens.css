@@ -1,0 +1,65 @@
+/* Shared design tokens. Components should consume these instead of one-off values. */
+:root {
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 999px;
+
+  /* Type */
+  --font-sans: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1.125rem;
+  --line-tight: 1.25;
+  --line-normal: 1.45;
+
+  /* Controls */
+  --control-height: 2.25rem;
+  --control-height-sm: 1.875rem;
+
+  /* Surfaces and state */
+  --surface-raised: var(--surfacePrimary);
+  --surface-sunken: var(--background);
+  --accent: var(--primaryColor);
+  --accent-subtle: color-mix(in srgb, var(--primaryColor) 12%, transparent);
+  --accent-strong: color-mix(in srgb, var(--primaryColor) 22%, transparent);
+  --state-hover: var(--hoverOverlay);
+  --state-selected: var(--accent-subtle);
+  --focus-ring: 2px solid var(--primaryColor);
+  --focus-ring-offset: 2px;
+
+  /* Elevation: borders first, shadows only for overlays */
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 8%);
+  --elevation-2: 0 4px 12px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 10%);
+  --elevation-3: 0 12px 32px rgb(0 0 0 / 18%), 0 2px 6px rgb(0 0 0 / 12%);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layering */
+  --z-sidebar: 4;
+  --z-overlay: 5;
+  --z-header: 6;
+  --z-popover: 1000;
+  --z-modal: 1100;
+  --z-tooltip: 1200;
+}
+
+.dark-mode {
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 35%);
+  --elevation-2: 0 4px 14px rgb(0 0 0 / 40%), 0 1px 3px rgb(0 0 0 / 30%);
+  --elevation-3: 0 16px 40px rgb(0 0 0 / 50%), 0 2px 8px rgb(0 0 0 / 35%);
+}

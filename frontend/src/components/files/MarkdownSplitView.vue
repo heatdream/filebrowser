@@ -278,7 +278,7 @@ export default {
   top: 0;
   bottom: 0;
   width: 1px;
-  background-color: var(--alt-background);
+  background-color: var(--divider);
 }
 
 .split-divider:hover::before,

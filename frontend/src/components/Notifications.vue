@@ -266,7 +266,7 @@ export default {
 }
 
 .notification-item {
-  color: #fff;
+  color: var(--textPrimary);
   position: relative;
   max-width: 90vw;
   height: auto;
@@ -275,7 +275,11 @@ export default {
   display: flex;
   padding: 0.5em;
   align-items: center;
-  transition: right 1s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  background: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  transition: right var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-standard), opacity var(--motion-base) var(--ease-standard);
   z-index: 21;
   pointer-events: all;
   user-select: text;
@@ -288,10 +292,9 @@ export default {
   cursor: grabbing;
 }
 
-/* selection color for better visibility (since the selection color is the same as --primaryColor) */
 .notification-item ::selection {
-  background: rgb(255 255 255 / 80%);
-  color: #000;
+  background: var(--selectedOverlay);
+  color: var(--textPrimary);
 }
 
 .notification-content-wrapper {
@@ -308,8 +311,8 @@ export default {
 }
 
 .notification-message {
-  color: white;
-  padding: 1em;
+  color: var(--textPrimary);
+  padding: 0.65em 0.75em;
   flex: 1;
   overflow-wrap: break-word;
 }
@@ -327,41 +330,54 @@ export default {
   margin-top: 0.25em;
 }
 
-/* Override button colors for notifications - buttons should be white on colored backgrounds */
 .notification-buttons .button {
-  color: white !important;
-  border-color: rgb(255 255 255 / 30%);
+  color: var(--primaryColor);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--primaryColor) 35%, var(--divider));
 }
 
 .notification-buttons .button:hover {
-  background: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 50%);
+  background: var(--hoverOverlay);
 }
 
 .notification-item > .material-symbols:first-child {
   cursor: pointer;
-  font-size: 1.75em;
-  opacity: 0.8;
+  color: var(--textSecondary);
+  font-size: 1.35em;
+  opacity: 0.85;
 }
 
 .notification-item > .material-symbols:first-child:hover {
+  color: var(--textPrimary);
   opacity: 1;
 }
 
 .notification-item.success {
-  background: var(--primaryColor);
+  border-color: color-mix(in srgb, var(--icon-green) 40%, var(--divider));
 }
 
 .notification-item.error {
-  background: var(--red);
+  border-color: color-mix(in srgb, var(--icon-red) 40%, var(--divider));
 }
 
 .notification-item.action {
-  background: var(--primaryColor);
+  border-color: color-mix(in srgb, var(--primaryColor) 40%, var(--divider));
+}
+
+.notification-item.success .notification-icon {
+  color: var(--icon-green);
+}
+
+.notification-item.error .notification-icon {
+  color: var(--icon-red);
+}
+
+.notification-item.action .notification-icon {
+  color: var(--primaryColor);
 }
 
 canvas.notification-spinner {
-  color: #fff;
+  color: var(--textPrimary);
 }
 
 /* Slide-in animation */
@@ -407,14 +423,14 @@ canvas.notification-spinner {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: rgb(255 255 255 / 25%);
+  height: 2px;
+  background: var(--divider);
   overflow: hidden;
 }
 
 .notification-progress-fill {
   height: 100%;
-  background: rgb(255 255 255 / 70%);
+  background: var(--primaryColor);
   transition: width 0.1s linear;
 }
 </style>

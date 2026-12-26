@@ -6,11 +6,9 @@
   position: relative;
   margin: 0 0 1rem;
   background-color: var(--surfacePrimary);
-  box-shadow:
-    0 2px 2px 0 rgb(0 0 0 / 14%),
-    0 1px 5px 0 rgb(0 0 0 / 12%),
-    0 3px 1px -2px rgb(0 0 0 / 20%);
-  border-radius: var(--borderRadius);
+  border: 1px solid var(--divider);
+  box-shadow: var(--elevation-1);
+  border-radius: var(--radius-md);
   color: var(--textPrimary);
 }
 
@@ -94,7 +92,7 @@ body.rtl .card-title > *:first-child {
 
 .overlay-fade-enter-active,
 .overlay-fade-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity var(--motion-base) var(--ease-standard);
 }
 
 .overlay-fade-enter-from,

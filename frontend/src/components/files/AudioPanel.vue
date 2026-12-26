@@ -769,10 +769,11 @@ export default {
   display: flex;
   flex-direction: column;
   max-height: 65vh;
-  background: color-mix(in srgb, var(--alt-background) 20%, var(--background) 20%);
-  border-radius: var(--borderRadius);
+  background: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--surfaceElevationShadow);
+  box-shadow: none;
 }
 
 .panel-tabs {
@@ -852,9 +853,9 @@ export default {
   padding: 0.5em 0;
   opacity: 0.6;
   cursor: pointer;
-  transition: opacity 0.25s ease, color 0.25s ease, font-size 0.25s ease, transform 0.25s ease;
-  transform: scale(1);
-  transform-origin: center;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
   font-size: 1.15rem;
 }
 
@@ -867,19 +868,12 @@ export default {
   font-weight: 700;
   color: var(--primaryColor);
   font-size: 1.33rem;
-  animation: lyric-line-in 0.3s ease;
-}
-
-@keyframes lyric-line-in {
-  0% { transform: scale(0.98); }
-  100% { transform: scale(1); }
 }
 
 .lyric-word {
   display: inline-block;
   opacity: 0.4;
-  transform: scale(1);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 .lyric-word.sung {
@@ -888,7 +882,7 @@ export default {
 
 .lyric-word.current {
   opacity: 1;
-  transform: scale(1.05);
+  color: var(--primaryColor);
 }
 
 .no-lyrics {
@@ -923,8 +917,8 @@ export default {
 .visualizer-canvas {
   width: 100%;
   height: 100%;
-  border-radius: var(--borderRadius);
-  background: rgb(0 0 0 / 12%);
+  border-radius: var(--radius-sm);
+  background: var(--surfaceSecondary);
   display: block;
 }
 </style>

@@ -24,19 +24,20 @@
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   /* app top bar height, including the top safe-area inset */
   --header-height: calc(4em + var(--safe-area-top));
-  --borderRadius: 0.85rem;
-  --borderWidth: 2px;
-  --panel-bg: color-mix(in srgb, var(--alt-background) 85%, transparent);
-  --panel-blur: blur(8px) invert(0.1);
+  --borderRadius: 0.5rem;
+  --borderWidth: 1px;
+  --panel-bg: color-mix(in srgb, var(--surfacePrimary) 94%, transparent);
+  --panel-blur: blur(8px);
   --surfaceElevationShadow:
-    0 1px 2px hsl(0deg 0% 0% / 7%), 0 2px 4px hsl(0deg 0% 0% / 6%),
-    0 4px 8px hsl(0deg 0% 0% / 5%);
-  --overlay: rgb(0 0 0 / 50%);
-  --hoverOverlay: rgb(0 0 0 / 10%);
+    0 1px 2px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 6%);
+  --overlay: rgb(0 0 0 / 45%);
+  --hoverOverlay: rgb(0 0 0 / 6%);
+  --selectedOverlay: color-mix(in srgb, var(--primaryColor) 14%, transparent);
 }
 
 .dark-mode {
-  --hoverOverlay: rgb(255 255 255 / 12%);
+  --hoverOverlay: rgb(255 255 255 / 7%);
+  --selectedOverlay: color-mix(in srgb, var(--primaryColor) 22%, transparent);
   color: var(--textPrimary);
 }
 

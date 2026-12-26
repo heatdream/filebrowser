@@ -743,7 +743,7 @@ onBeforeUnmount(() => {
 
 .slideshow-chrome {
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity var(--motion-base) var(--ease-standard);
   z-index: 2;
 }
 
@@ -757,8 +757,9 @@ onBeforeUnmount(() => {
   top: 1em;
   right: 1em;
   padding: 0.4em 0.8em;
-  border-radius: var(--borderRadius);
-  background: rgb(0 0 0 / 55%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(0 0 0 / 60%);
 }
 
 /* Outside fullscreen the app navbar is visible, so the top counter sits below it with extra padding. */
@@ -773,15 +774,20 @@ onBeforeUnmount(() => {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 0.4em;
-  padding: 0.4em;
-  border-radius: var(--borderRadius);
-  background: rgb(0 0 0 / 55%);
-  backdrop-filter: blur(8px);
+  gap: 0.25em;
+  padding: 0.25em;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(0 0 0 / 60%);
 }
 
 .slideshow .button {
   color: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.slideshow .button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 14%);
 }
 
 .slideshow-filename {
@@ -792,7 +798,7 @@ onBeforeUnmount(() => {
   font-size: 1.5rem;
   font-weight: 600;
   text-align: center;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 90%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
   z-index: 2;
   pointer-events: none;
 }

@@ -56,7 +56,7 @@ body.rtl .listing-items {
   padding: 0.5em;
   color: var(--textPrimary);
   border-color: var(--divider);
-  background: color-mix(in srgb, var(--surfacePrimary) 60%, transparent);
+  background: transparent;
   /* Performance optimizations */
   contain: layout style paint;
   content-visibility: auto;
@@ -136,11 +136,16 @@ body.rtl .listing-items {
 .listing-items.compact .listing-item,
 .listing-items.normal .listing-item,
 .listing-items.icons .listing-item {
-  margin: 0.5em;
-  padding: 0.5em;
-  box-shadow:
-    rgb(0 0 0 / 6%) 0 1px 3px,
-    rgb(0 0 0 / 12%) 0 1px 2px;
+  margin: 0.375rem;
+  padding: 0.5rem;
+  background: var(--surfacePrimary);
+  box-shadow: var(--elevation-1);
+}
+
+.listing-items.normal .listing-item:hover,
+.listing-items.icons .listing-item:hover,
+.listing-items.gallery .listing-item:hover {
+  border-color: color-mix(in srgb, var(--primaryColor) 45%, var(--divider));
 }
 
 /* Rows join into one panel — no radius of their own, even if a theme
@@ -149,6 +154,7 @@ body.rtl .listing-items {
 .listing-items.compact .listing-item {
   max-width: 100%;
   border-radius: 0 !important;
+  box-shadow: none;
 }
 
 .listing-items.gallery .listing-item {
@@ -223,9 +229,7 @@ body.rtl .listing-items {
 
 .listing-items.compact .listing-item:hover,
 .listing-items.list .listing-item:hover {
-  width: 98% !important;
-  margin-left: 1% !important;
-  padding-left: 0.5em !important;
+  background: var(--hoverOverlay);
 }
 
 /* Pin styles  */
@@ -580,10 +584,20 @@ body.rtl .listing-items {
 }
 
 .listing-item[aria-selected="true"] {
-  background-color: color-mix(in srgb, var(--primaryColor) 50%, transparent);
-  color: white;
+  background-color: var(--selectedOverlay);
+  color: var(--textPrimary);
   scroll-margin-top: 9em;
   scroll-margin-bottom: 3em;
+}
+
+.listing-items.list .listing-item[aria-selected="true"],
+.listing-items.compact .listing-item[aria-selected="true"] {
+  box-shadow: inset 3px 0 0 var(--primaryColor);
+}
+
+body.rtl .listing-items.list .listing-item[aria-selected="true"],
+body.rtl .listing-items.compact .listing-item[aria-selected="true"] {
+  box-shadow: inset -3px 0 0 var(--primaryColor);
 }
 
 .listing-items
@@ -708,29 +722,20 @@ body.rtl .listing-items {
 
 .listing-items.list .listing-item.zebra-row:not([aria-selected="true"]),
 .listing-items.compact .listing-item.zebra-row:not([aria-selected="true"]) {
-  background: color-mix(
-    in srgb,
-    var(--surfacePrimary) 20%,
-    var(--background) 60%
-  );
+  background: color-mix(in srgb, var(--surfacePrimary) 55%, var(--background));
 }
 
 .search-entry.zebra-row {
-  background: color-mix(
-    in srgb,
-    var(--surfacePrimary) 80%,
-    var(--background) 60%
-  );
+  background: color-mix(in srgb, var(--surfacePrimary) 65%, var(--background));
 }
 
 .selection-rectangle {
   position: absolute;
-  border: 2px solid var(--primaryColor);
-  background-color: color-mix(in srgb, var(--primaryColor) 25%, transparent);
-  border-radius: var(--borderRadius);
+  border: 1px solid var(--primaryColor);
+  background-color: var(--accent-subtle);
+  border-radius: var(--radius-sm);
   pointer-events: none;
   z-index: 10;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 }
 
 .rectangle-selecting {

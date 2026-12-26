@@ -4039,12 +4039,9 @@ export default {
 }
 
 /* Background styles for the audio player */
-.plyr-background-dark {
-  background: radial-gradient(#3b3b3b, black);
-}
-
+.plyr-background-dark,
 .plyr-background-light {
-  background: radial-gradient(#262626, #e2e2e2);
+  background: var(--background);
 }
 
 /**********************************
@@ -4063,30 +4060,29 @@ export default {
 
 .plyr {
   --plyr-color-main: var(--primaryColor);
-  --plyr-video-background: rgb(0 0 0 / 100%);
+  --plyr-video-background: #000;
   --plyr-focus-visible-color: var(--primaryColor);
-  --plyr-audio-control-color: #fff;
-  --plyr-menu-background: rgb(0 0 0 / 70%);
-  --plyr-menu-color: #fff;
-  --plyr-menu-border-shadow-color: rgb(0 0 0 / 50%);
-  --plyr-menu-radius: 12px;
-  --plyr-menu-shadow: 0 1px 2px rgb(0 0 0 / 50%);
-  --plyr-control-radius: 12px;
+  --plyr-audio-control-color: var(--textPrimary);
+  --plyr-menu-background: var(--surfacePrimary);
+  --plyr-menu-color: var(--textPrimary);
+  --plyr-menu-border-shadow-color: var(--divider);
+  --plyr-menu-radius: var(--radius-sm);
+  --plyr-menu-shadow: var(--elevation-2);
+  --plyr-control-radius: var(--radius-sm);
   --plyr-control-icon-size: 16px;
   --plyr-control-spacing: 8px;
   --plyr-control-padding: 6px;
-  --plyr-tooltip-background: rgb(0 0 0 / 80%);
-  --plyr-tooltip-color: #fff;
-  --plyr-video-controls-background: linear-gradient(transparent,
-          rgb(0 0 0 / 70%));
+  --plyr-tooltip-background: var(--textPrimary);
+  --plyr-tooltip-color: var(--surfacePrimary);
+  --plyr-video-controls-background: var(--overlay);
 
   overflow: visible;
-  background-color: rgb(216 216 216);
-  box-shadow: 0 2px 6px rgb(88 88 88 / 45%);
+  background-color: var(--surfacePrimary);
+  box-shadow: none;
 }
 
 .plyr__controls {
-  color: black;
+  color: var(--textPrimary);
 }
 
 /* Position/space of the buttons */
@@ -4106,12 +4102,20 @@ export default {
 
 /* Transitions (e.g. how much time take to hide the player UI) */
 .plyr .plyr__control {
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
   flex-shrink: 0;
   display: flex;
   min-width: 2em;
   justify-content: center;
   align-items: center;
+}
+
+.plyr .plyr__control:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
 }
 
 /* Progress bar with full width (audio and video) */
@@ -4135,7 +4139,7 @@ export default {
   transform: translate(-50%, calc(-100% - 14px));
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.12s ease;
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 .fb-scrub-preview--visible {
@@ -4148,24 +4152,10 @@ export default {
   position: relative;
   max-height: 600px;
   max-width: 600px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: #000;
-  border: 2px solid var(--primaryColor);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 35%),
-    0 6px 20px rgb(0 0 0 / 55%),
-    0 0 12px color-mix(in srgb, var(--primaryColor) 35%, transparent);
-}
-
-.fb-scrub-preview__frame::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44%;
-  background: linear-gradient(to top, rgb(0 0 0 / 60%), rgb(0 0 0 / 0%));
-  pointer-events: none;
+  border: 1px solid var(--divider);
+  box-shadow: var(--elevation-2);
 }
 
 .fb-scrub-preview__frame img {
@@ -4182,7 +4172,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 45%);
+  background: var(--overlay);
 }
 
 .fb-scrub-preview__loading[hidden] {
@@ -4191,7 +4181,7 @@ export default {
 
 /* Spinner sits above the previous frame while the next preview loads. */
 .fb-scrub-preview__frame--loading:not(.fb-scrub-preview__frame--empty) .fb-scrub-preview__loading {
-  background: rgb(0 0 0 / 50%);
+  background: var(--overlay);
 }
 
 .fb-scrub-preview__frame--loading:not(.fb-scrub-preview__frame--empty) img {
@@ -4214,9 +4204,7 @@ export default {
   line-height: 1;
   color: #fff;
   white-space: nowrap;
-  text-shadow:
-    0 1px 3px rgb(0 0 0 / 90%),
-    0 0 8px rgb(0 0 0 / 60%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 80%);
   pointer-events: none;
 }
 
@@ -4247,21 +4235,21 @@ export default {
   display: none;
   position: absolute;
   transition:
-    opacity 0.2s ease-out,
-    visibility 0.2s ease-out,
-    transform 0.3s ease,
-    box-shadow 0.3s ease !important;
+    opacity var(--motion-base) var(--ease-standard),
+    visibility var(--motion-base) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard) !important;
   z-index: 5;
   height: 4em;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%) !important;
   width: 4em !important;
   margin: 0 !important;
-  border-radius: 5em !important;
+  border-radius: var(--radius-full) !important;
   pointer-events: auto;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 30%);
+  box-shadow: var(--elevation-2);
 }
 
 .plyr--fullscreen-active .plyr__control--overlaid {
@@ -4286,20 +4274,23 @@ export default {
 .plyr--video .plyr__control--overlaid:focus-visible,
 .plyr--fullscreen-active .plyr__control--overlaid:hover,
 .plyr--fullscreen-active .plyr__control--overlaid:focus-visible {
-  transform: translate(-50%, -50%) scale(1.05) !important;
+  transform: translate(-50%, -50%) !important;
   opacity: 1 !important;
   outline: none;
-  box-shadow:
-    0 0 0 2px rgb(255 255 255 / 90%),
-    0 8px 25px color-mix(in srgb, var(--primaryColor) 30%, transparent),
-    0 4px 12px rgb(0 0 0 / 20%);
+  box-shadow: var(--elevation-2);
+}
+
+.plyr--video .plyr__control--overlaid:focus-visible,
+.plyr--fullscreen-active .plyr__control--overlaid:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .plyr.fb-overlaid--fade-in .plyr__control--overlaid {
   transition:
-    opacity 0.4s ease-in-out,
-    transform 0.3s ease,
-    box-shadow 0.3s ease !important;
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard) !important;
 }
 
 .plyr.fb-overlaid--fade-out .plyr__control--overlaid {
@@ -4307,9 +4298,9 @@ export default {
   visibility: visible !important;
   pointer-events: none !important;
   transition:
-    opacity 0.4s ease-in-out,
-    transform 0.3s ease,
-    box-shadow 0.3s ease !important;
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard) !important;
 }
 
 .plyr--playing:not(.plyr--hide-controls) .plyr__control--overlaid,
@@ -4318,10 +4309,10 @@ export default {
   visibility: visible !important;
   pointer-events: auto !important;
   transition:
-    opacity 0.4s ease-in-out,
-    transform 0.3s ease,
-    visibility 0.2s ease-out,
-    box-shadow 0.3s ease !important;
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard),
+    visibility var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard) !important;
 }
 
 /* Hide center button while playing unless shown or fading out */
@@ -4352,7 +4343,7 @@ export default {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  background: rgb(0 0 0 / 35%);
+  background: var(--overlay);
 }
 
 /* Letterboxing and Plyr chrome: match cinema-style black (audio uses .audio-controls-container .plyr) */
@@ -4406,7 +4397,7 @@ export default {
   font-size: clamp(2.5rem, 7vmin, 6rem);
   line-height: 1;
   color: rgb(255 255 255 / 96%);
-  filter: drop-shadow(0 2px 16px rgb(0 0 0 / 85%));
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 60%));
   opacity: 0;
   transform: scale(0.55);
   font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 40;
@@ -4493,9 +4484,9 @@ export default {
 ************/
 
 .plyr.plyr--audio {
-  border-radius: var(--borderRadius);
-  backdrop-filter: var(--panel-blur);
-  background-color: var(--alt-background);
+  border-radius: var(--radius-md);
+  background-color: var(--surfacePrimary);
+  box-shadow: inset 0 0 0 1px var(--divider);
 }
 
 .audio-controls-container .plyr .plyr__controls {
@@ -4588,7 +4579,7 @@ export default {
   width: 100%;
   padding: 0 2em;
   box-sizing: border-box;
-  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: width var(--motion-base) var(--ease-standard);
   min-width: 0;
   flex-shrink: 0;
 }
@@ -4608,13 +4599,13 @@ export default {
   scroll-behavior: smooth;
   text-align: center;
   background: transparent;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-md);
   box-sizing: border-box;
 }
 
 /* --- panel transition --- */
 .panel-slide-enter-active {
-  transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: opacity var(--motion-base) var(--ease-standard);
 }
 
 .panel-slide-leave-active {
@@ -4630,9 +4621,9 @@ export default {
 .lyric-line {
   padding: 0.2em 0;
   opacity: 0.5;
-  transition: opacity 0.25s ease, color 0.25s ease, font-size 0.25s ease, transform 0.25s ease;
-  transform: scale(1);
-  transform-origin: center;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
   overflow-wrap: break-word;
   cursor: pointer;
   font-size: 1.15rem;
@@ -4647,19 +4638,12 @@ export default {
   font-weight: 700;
   color: var(--primaryColor);
   font-size: 1.35rem;
-  animation: lyric-line-in 0.3s ease;
-}
-
-@keyframes lyric-line-in {
-  0% { transform: scale(0.98); }
-  100% { transform: scale(1); }
 }
 
 .lyric-word {
   display: inline-block;
   opacity: 0.4;
-  transform: scale(1);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 .lyric-word.sung {
@@ -4667,7 +4651,8 @@ export default {
 }
 
 .lyric-word.current {
-  transform: scale(1.06);
+  opacity: 1;
+  color: var(--primaryColor);
 }
 
 .lyrics-mobile {
@@ -4731,11 +4716,10 @@ export default {
 
 .album-art-container {
   flex-shrink: 0;
-  border-radius: 1em;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 20%);
-  transition: width 0.3s ease;
-  will-change: transform;
+  box-shadow: var(--elevation-1);
+  transition: width var(--motion-base) var(--ease-standard);
 }
 
 .audio-player-container--lyrics-open .album-art-container {
@@ -4755,20 +4739,19 @@ export default {
   justify-content: center;
   width: 100%;
   height: 100%;
-  border-radius: 18px;
-  background: linear-gradient(115deg, var(--primaryColor), rgb(2 0 36 / 90%));
-  filter: brightness(0.85);
+  border-radius: var(--radius-md);
+  background: var(--surfaceSecondary);
 }
 
 .album-art-fallback i.material-symbols {
   font-size: 5rem;
-  color: white;
-  opacity: 0.8;
+  color: var(--textSecondary);
+  opacity: 0.7;
   user-select: none;
 }
 
 .album-art-container.no-artwork {
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  box-shadow: var(--elevation-1);
   height: auto;
   aspect-ratio: 1 / 1;
 }
@@ -4783,7 +4766,7 @@ export default {
 
 .audio-metadata {
    text-align: center;
-   color: whitesmoke;
+   color: var(--textPrimary);
    box-sizing: border-box;
    padding-bottom: 0;
    margin-bottom: 0;
@@ -4802,10 +4785,10 @@ export default {
 
 .filetype-badge {
   display: inline-block;
-  background: var(--primaryColor);
-  color: white;
+  background: var(--accent-subtle);
+  color: var(--primaryColor);
   padding: 2px 8px;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-sm);
   font-size: 0.8em;
   margin-left: 0.5em;
   vertical-align: middle;
@@ -4813,7 +4796,7 @@ export default {
 
 .audio-controls-container {
   width: 100%;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-md);
   margin: -2px;
 }
 
@@ -4876,20 +4859,21 @@ export default {
   bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgb(0 0 0 / 80%);
-  color: white;
-  padding: 15px 25px;
-  border-radius: 8px;
-  font-size: 1.1rem;
+  background: var(--surfacePrimary);
+  color: var(--textPrimary);
+  border: 1px solid var(--divider);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.5rem;
   z-index: 10000;
   pointer-events: none;
   user-select: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+  transition: opacity var(--motion-base) var(--ease-standard);
+  box-shadow: var(--elevation-2);
 }
 
 .playback-toast.visible {
@@ -4897,10 +4881,10 @@ export default {
 }
 
 .playback-toast .material-symbols {
-  font-size: 24px;
-  color: white;
-  width: 24px;
-  height: 24px;
+  font-size: 20px;
+  color: var(--textPrimary);
+  width: 20px;
+  height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4910,16 +4894,16 @@ export default {
   display: inline-block;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   margin-left: 10px;
 }
 
 .status-on {
-  background: #4caf50;
+  background: var(--icon-green);
 }
 
 .status-off {
-  background: #f44336;
+  background: var(--red);
 }
 
 </style>

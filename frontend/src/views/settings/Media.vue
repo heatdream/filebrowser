@@ -241,7 +241,7 @@ export default {
 }
 
 .item {
-  padding: 1em;
+  padding: 0.65em 1em;
 }
 
 .settings-select-input {

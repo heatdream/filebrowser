@@ -606,7 +606,7 @@ export default {
   gap: 0.75rem;
   flex-wrap: nowrap;
   min-width: 0;
-  padding: 1em !important;
+  padding: 0.75em 1em !important;
 }
 
 .config-row.mobile {

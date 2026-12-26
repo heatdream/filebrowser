@@ -271,7 +271,7 @@ export default {
 }
 
 .quick-toggles button {
-  border-radius: 10em;
+  border-radius: var(--radius-md, 0.5rem);
   cursor: pointer;
   flex: none;
 }
@@ -299,9 +299,13 @@ export default {
 }
 
 .quick-toggles div {
-  border-radius: 10em;
-  background-color: var(--surfaceSecondary);
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: transparent;
   transform: translateZ(0);
+}
+
+.quick-toggles div:hover {
+  background-color: var(--hoverOverlay);
 }
 
 .file-actions i {
@@ -309,9 +313,9 @@ export default {
 }
 
 .quick-toggles div i {
-  font-size: 2em;
-  padding: 0.25em;
-  border-radius: 10em;
+  font-size: 1.5rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-md, 0.5rem);
   cursor: pointer;
 }
 
@@ -320,9 +324,9 @@ button.action {
 }
 
 .quick-toggles .active {
-  background-color: var(--primaryColor) !important;
-  border-radius: 10em;
-  color: white;
+  background-color: var(--accent-subtle, var(--selectedOverlay)) !important;
+  border-radius: var(--radius-md, 0.5rem);
+  color: var(--primaryColor);
 }
 
 .card-wrapper {
@@ -335,7 +339,10 @@ button.action {
 }
 
 .headline-card {
-  padding: 1em;
+  padding: 0.75rem;
+  box-shadow: none;
+  border: 1px solid var(--divider);
+  background: var(--surfacePrimary);
 }
 
 /* Icon spacing comes from .action i — these buttons stay zero-padded */
@@ -369,11 +376,20 @@ button.action {
 }
 
 .file-actions {
-  padding: 0.25em !important;
-  margin-top: 0.5em !important;
+  padding: 0.4rem 0.6rem !important;
+  margin-top: 0.5rem !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm, 0.8125rem);
+  width: 100%;
+  background-color: var(--surfaceSecondary);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.file-actions:hover {
+  background-color: color-mix(in srgb, var(--surfaceSecondary) 75%, var(--textPrimary));
 }
 
 .extra-padding {

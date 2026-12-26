@@ -235,20 +235,23 @@ export default {
 
 <style scoped>
 #status-bar {
-  background-color: var(--panel-bg);
-  backdrop-filter: var(--panel-blur);
-  height: 2.5em;
+  background-color: var(--surfacePrimary);
+  border-top: 1px solid var(--divider);
+  height: 2.25em;
   display: flex;
   align-items: center;
   position: fixed;
-  bottom: -2.5em;
+  bottom: -2.25em;
   left: 0;
   right: 0;
   z-index: 2;
   overflow: hidden;
   margin: 0;
   padding: 0;
-  transition: bottom 0.5s ease, left 0.22s cubic-bezier(0.2, 0, 0, 1), width 0.22s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    bottom var(--motion-base) var(--ease-standard),
+    left var(--motion-base) var(--ease-standard),
+    width var(--motion-base) var(--ease-standard);
   pointer-events: none;
 }
 
@@ -264,7 +267,7 @@ export default {
   width: 100%;
   padding: 0 1em;
   height: 100%;
-  font-size: 0.85em;
+  font-size: 0.8rem;
 }
 
 .status-info {
@@ -308,10 +311,9 @@ input[type="range"] {
 /* Mobile styles */
 @media (width <= 768px) {
   #status-bar {
-    height: 3em;
-    bottom: -3em;
-    font-size: 0.9em;
-    box-shadow: 0 -2px 10px rgb(0 0 0 / 10%);
+    height: 2.75em;
+    bottom: -2.75em;
+    font-size: 0.8rem;
   }
   #status-bar.active {
     bottom: 0;
@@ -330,7 +332,7 @@ input[type="range"] {
     font-size: 1em;
   }
   .size-label {
-    font-size: 0.9em;
+    font-size: 0.8rem;
   }
 }
 </style>

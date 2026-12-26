@@ -832,9 +832,9 @@ defineExpose({ getValue });
   line-height: 1.4;
   z-index: 1 !important;
 
-  --ace-dark-bg: #151515;
-  --ace-popup-bg: #1a1a1a;
-  --ace-control-bg: #232323;
+  --ace-dark-bg: color-mix(in srgb, var(--background) 88%, black);
+  --ace-popup-bg: color-mix(in srgb, var(--background) 82%, black);
+  --ace-control-bg: color-mix(in srgb, var(--surfaceSecondary) 85%, black);
 }
 
 /* make sure the text selection is detected */
@@ -886,7 +886,8 @@ defineExpose({ getValue });
 
 .ace_editor .ace_search {
   color: var(--textPrimary);
-  border-color: var(--divider);
+  border: 1px solid var(--divider);
+  box-shadow: var(--elevation-2);
 }
 
 .ace_editor.ace_dark .ace_search {
@@ -896,6 +897,7 @@ defineExpose({ getValue });
 .ace_editor .ace_search_field {
   color: var(--textPrimary);
   border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
 }
 
 .ace_editor.ace_dark .ace_search_field {

@@ -53,7 +53,7 @@ const activeIndex = computed(() => props.tabs.findIndex((tab) => tab.id === prop
 
 <style scoped>
 .sliding-tabs {
-  --tab-gap: 0.5em;
+  --tab-gap: 0.25em;
   --tab-count: 1; /* set inline, from the tabs */
   --tab-index: 0; /* set inline, from the active tab */
 
@@ -65,10 +65,10 @@ const activeIndex = computed(() => props.tabs.findIndex((tab) => tab.id === prop
 }
 
 .sliding-tabs--icon-only {
-  --tab-gap: 0px;
+  --tab-gap: 2px;
 
   background: var(--surfaceSecondary);
-  border-radius: 2em;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -80,16 +80,22 @@ const activeIndex = computed(() => props.tabs.findIndex((tab) => tab.id === prop
   justify-content: center;
   gap: 0.3em;
   min-width: 0;
-  padding: 0.5em;
+  min-height: 2rem;
+  padding: 0.4em 0.65em;
   border: none;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--textSecondary);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   user-select: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+
+.sliding-tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .sliding-tab > i,
@@ -98,21 +104,21 @@ const activeIndex = computed(() => props.tabs.findIndex((tab) => tab.id === prop
 }
 
 .sliding-tabs--icon-only .sliding-tab {
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.65rem;
   border-radius: 0;
 }
 
 .sliding-tabs--icon-only .sliding-tab > i {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
 }
 
 .sliding-tab.active {
-  color: white;
+  color: var(--primaryColor);
+  font-weight: 500;
 }
 
 .sliding-tab:hover:not(.active) {
-  color: var(--primaryColor);
-  transform: scale(1.02);
+  color: var(--textPrimary);
 }
 
 .sliding-tab-label {
@@ -123,18 +129,24 @@ const activeIndex = computed(() => props.tabs.findIndex((tab) => tab.id === prop
 
 .sliding-tabs-indicator {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: auto auto 0 0;
   z-index: 0;
+  height: 2px;
   width: calc((100% - (var(--tab-count) - 1) * var(--tab-gap)) / var(--tab-count));
   transform: translateX(calc(var(--tab-index) * (100% + var(--tab-gap))));
-  border-radius: inherit;
+  border-radius: var(--radius-sm);
   background: var(--primaryColor);
   pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
-              width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition:
+    transform var(--motion-base) var(--ease-standard),
+    width var(--motion-base) var(--ease-standard);
 }
 
-.sliding-tabs:not(.sliding-tabs--icon-only) .sliding-tabs-indicator {
-  border-radius: var(--borderRadius);
+.sliding-tabs--icon-only .sliding-tabs-indicator {
+  inset: 0 auto 0 0;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surfacePrimary);
+  box-shadow: var(--elevation-1);
 }
 </style>

@@ -1025,22 +1025,22 @@ export default {
   width: var(--fab-size);
   height: var(--fab-size);
   border: var(--borderWidth) solid var(--divider);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--surfacePrimary);
   color: var(--textPrimary);
   cursor: pointer;
   transition:
-    opacity var(--fab-fade-transition),
-    transform var(--fab-fade-transition),
-    background-color var(--fab-transition),
-    box-shadow var(--fab-transition),
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-base) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
     left 0.2s ease;
   pointer-events: auto;
   z-index: 1001;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--fab-shadow);
+  box-shadow: var(--elevation-1);
   opacity: 1;
   margin-top: 2em;
   user-select: none;
@@ -1053,10 +1053,15 @@ export default {
 .nav-button:hover,
 .nav-button.active {
   background: var(--primaryColor);
-  transform: translateY(-50%) scale(1.1);
-  box-shadow: var(--fab-elevation-hover);
-  color: white;
+  transform: translateY(-50%);
+  box-shadow: var(--elevation-1);
+  color: #fff;
   opacity: 1;
+}
+
+.nav-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .nav-button.nav-close {
@@ -1069,7 +1074,7 @@ export default {
 
 .nav-button.nav-close:hover,
 .nav-button.nav-close.active {
-  transform: translateX(-50%) scale(1.1);
+  transform: translateX(-50%);
 }
 
 .nav-button.nav-close.gesture-flash {
@@ -1078,15 +1083,12 @@ export default {
 
 @keyframes nav-close-gesture-flash {
   0% {
-    transform: translateX(-50%) scale(1);
     filter: brightness(1);
   }
   40% {
-    transform: translateX(-50%) scale(1.12);
     filter: brightness(1.08);
   }
   100% {
-    transform: translateX(-50%) scale(1);
     filter: brightness(1);
   }
 }
@@ -1099,23 +1101,23 @@ export default {
 
 .nav-button--hidden {
   opacity: 0;
-  transform: translateY(-50%) scale(0.9);
+  transform: translateY(-50%);
 }
 
 .nav-button--hidden.nav-close {
-  transform: translateX(-50%) scale(0.9);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
 .nav-button i.material-symbols {
   font-size: var(--fab-icon-size);
   line-height: 1;
-  transition: transform var(--fab-transition);
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .nav-button:hover i.material-symbols,
 .nav-button.active i.material-symbols {
-  transform: scale(1.1);
+  transform: none;
 }
 
 /* Mobile styles */
@@ -1139,7 +1141,7 @@ export default {
 
 @media (prefers-reduced-motion: reduce) {
   .nav-button {
-    transition: background-color var(--fab-transition), box-shadow var(--fab-transition), opacity 0.01ms, transform 0.01ms, left 0.2s ease;
+    transition: background-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), opacity 0.01ms, transform 0.01ms, left 0.2s ease;
   }
 }
 </style>

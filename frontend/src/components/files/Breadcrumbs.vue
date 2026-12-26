@@ -384,51 +384,57 @@ async function drop(event: DragEvent, link: BreadcrumbLink) {
 }
 
 #breadcrumbs * {
-  box-sizing: unset;
+  box-sizing: border-box;
 }
 
 #breadcrumbs ul {
   display: flex;
-  margin: 0;
+  align-items: center;
+  gap: 0.125rem;
+  margin: 0 0 0.5em;
   padding: 0;
-  margin-bottom: 0.5em;
+  min-width: 0;
 }
 
 #breadcrumbs ul li {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   position: relative;
+  min-width: 0;
+}
+
+#breadcrumbs ul li + li::before {
+  content: "/";
+  flex: 0 0 auto;
+  margin-inline: 0.1rem;
+  color: var(--textSecondary);
+  font-size: var(--text-sm, 0.8125rem);
+  opacity: 0.55;
+  user-select: none;
 }
 
 #breadcrumbs ul li a {
-  display: flex;
-  height: 0.85em;
-  background: var(--surfacePrimary);
-  text-align: center;
-  padding: 0.85em;
-  padding-right: 1.6em;
-  padding-left: 1.7em;
-  position: relative;
-  text-decoration: none;
-  color: var(--textPrimary);
-  border-radius: 0;
-  align-content: center;
+  display: inline-flex;
   align-items: center;
-  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease,
-    padding-right 0.2s ease, margin-right 0.2s ease, border-radius 0.2s ease, clip-path 0.2s ease;
+  gap: 0.25rem;
+  height: var(--control-height, 2.25rem);
+  max-width: 90vw;
+  min-width: 0;
+  padding: 0 var(--space-2, 0.5rem);
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 0.25rem);
+  color: var(--textSecondary);
+  font-size: var(--text-sm, 0.8125rem);
+  line-height: var(--line-tight, 1.25);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--motion-fast, 120ms) var(--ease-standard, ease);
   user-select: none;
   white-space: nowrap;
-  max-width: 90vw;
-  --chevron-depth: calc(1.275em + 1px);
-  --has-left-notch: 1;
-  --has-right-point: 1;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--has-right-point) * var(--chevron-depth)) 0,
-    100% 50%,
-    calc(100% - var(--has-right-point) * var(--chevron-depth)) 100%,
-    0 100%,
-    calc(var(--has-left-notch) * var(--chevron-depth)) 50%);
-  margin-right: -1em;
 }
 
 #breadcrumbs ul li a .breadcrumb-text {
@@ -438,65 +444,30 @@ async function drop(event: DragEvent, link: BreadcrumbLink) {
   min-width: 0;
 }
 
-#breadcrumbs ul li:first-child a {
-  border-top-left-radius: 0.85em;
-  border-bottom-left-radius: 0.85em;
-  --has-left-notch: 0;
-  padding-left: 1.1em;
-}
-
-#breadcrumbs ul li:last-child a {
-  padding-right: 1.275em;
-  border-top-right-radius: 0.85em;
-  border-bottom-right-radius: 0.85em;
-  --has-right-point: 0;
-  margin-right: 0;
+#breadcrumbs ul li a .material-symbols {
+  font-size: 1.15em;
 }
 
 #breadcrumbs ul li a:hover {
-  background: var(--primaryColor);
-  color: white;
+  background: var(--hoverOverlay);
+  color: var(--textPrimary);
+}
+
+#breadcrumbs ul li a:focus-visible {
+  outline: var(--focus-ring, 2px solid var(--primaryColor));
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 
 #breadcrumbs ul li a.context-item {
-  --highlight-border: var(--borderWidth);
-  background: var(--primaryColor);
-  color: white;
-}
-
-#breadcrumbs ul li a.context-item::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--highlight-border) - 1px);
-  background: color-mix(in srgb, var(--primaryColor) 50%, var(--surfacePrimary));
-  clip-path: polygon(
-    calc(var(--has-left-notch) * 1.414 * var(--highlight-border)) 0,
-    calc(100% - var(--has-right-point) * (var(--chevron-depth) - 0.586 * var(--highlight-border))) 0,
-    calc(100% - var(--has-right-point) * 0.414 * var(--highlight-border)) 50%,
-    calc(100% - var(--has-right-point) * (var(--chevron-depth) - 0.586 * var(--highlight-border))) 100%,
-    calc(var(--has-left-notch) * 1.414 * var(--highlight-border)) 100%,
-    calc(var(--has-left-notch) * (var(--chevron-depth) + 0.414 * var(--highlight-border))) 50%);
-}
-
-#breadcrumbs ul li:first-child a.context-item::before {
-  border-radius: calc(0.85em - var(--highlight-border)) 0 0 calc(0.85em - var(--highlight-border));
-}
-
-#breadcrumbs ul li:last-child a.context-item::before {
-  border-radius: 0 calc(0.85em - var(--highlight-border)) calc(0.85em - var(--highlight-border)) 0;
+  background: var(--selectedOverlay);
+  color: var(--textPrimary);
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, transparent);
 }
 
 .drag-over {
-  background: var(--primaryColor) !important; /* Needs !important to make the hover effect work when dragging items */
-  color: white !important;
+  background: var(--accent-subtle) !important; /* Needs !important to make the hover effect work when dragging items */
+  color: var(--textPrimary) !important;
+  border-color: var(--primaryColor) !important;
   z-index: 2;
-  animation: breadcrumb-pulse 0.5s ease-in-out infinite;
-}
-
-@keyframes breadcrumb-pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
 }
 </style>

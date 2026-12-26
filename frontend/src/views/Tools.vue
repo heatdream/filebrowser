@@ -116,9 +116,18 @@ export default {
 
 <style scoped>
 .listing-item {
-  padding: 1em !important;
-  margin-top: 1em;
+  padding: var(--space-3) !important;
+  margin-top: var(--space-3);
   max-width: 90vw;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  background: var(--surfacePrimary);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.listing-item:hover {
+  background: var(--hoverOverlay);
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, var(--divider));
 }
 
 .tools-wrapper {
@@ -127,7 +136,7 @@ export default {
 }
 
 .tools-wrapper .tool {
-  padding: 1em;
+  padding: var(--space-4);
   width: 100%;
 }
 
@@ -141,7 +150,13 @@ export default {
 }
 
 .tool-content {
-  padding: 0.5em;
+  padding: 0.25em 0.5em;
+}
+
+.tool-content p {
+  margin: 0.25em 0 0;
+  color: var(--textSecondary);
+  font-size: var(--text-sm);
 }
 
 .tool-not-found,
@@ -180,16 +195,22 @@ export default {
   margin: 0.5em 0 0 0.75em;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   background: transparent;
-  color: #546e7a;
+  color: var(--textSecondary);
   cursor: pointer;
 }
 
-.tools-close-button:hover,
-.tools-close-button:focus-visible {
+.tools-close-button:hover {
   color: var(--textPrimary);
-  background: color-mix(in srgb, var(--surfaceSecondary) 75%, transparent);
+  background: var(--hoverOverlay);
+}
+
+.tools-close-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+  color: var(--textPrimary);
+  background: var(--hoverOverlay);
 }
 
 .tools-wrapper--advanced-search {

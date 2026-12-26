@@ -1262,7 +1262,7 @@ onBeforeUnmount(() => {
   width: 1.65em;
   height: 1px;
   align-self: center;
-  background-color: var(--divider, #aaa);
+  background-color: var(--divider);
 }
 
 .term-join-text {
@@ -1283,9 +1283,10 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 999;
-  padding: 0.5em 0.75em 0;
-  backdrop-filter: blur(8px);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  padding: 0.5em 0.75em;
+  background: var(--surfacePrimary);
+  border-bottom: 1px solid var(--divider);
+  transition: transform var(--motion-base) var(--ease-standard), opacity var(--motion-base) var(--ease-standard);
 }
 
 .advanced-search-sticky-header.header-hidden {
@@ -1355,7 +1356,7 @@ onBeforeUnmount(() => {
 }
 
 .error-message {
-  color: var(--error, #c00);
+  color: var(--icon-red);
 }
 
 .empty-state-message {

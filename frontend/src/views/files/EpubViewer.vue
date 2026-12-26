@@ -301,26 +301,34 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   z-index: 1001; /* Ensure controls are on top */
   display: flex;
-  gap: 1em;
+  gap: 0.25em;
   background-color: var(--surfacePrimary);
-  padding: 0.5em;
-  border-radius: var(--borderRadius);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 10%);
+  border: 1px solid var(--divider);
+  padding: 0.25em;
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-1);
   align-items: center;
 }
 
 .nav-button {
   background-color: transparent;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-sm);
   font-size: 1.5em;
   color: var(--textPrimary);
   cursor: pointer;
   padding: 0.25em 1em;
-  transition: background-color 0.2s;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
 }
 
 .nav-button:hover {
   background-color: var(--hoverOverlay);
   color: var(--primaryColor);
+}
+
+.nav-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 </style>

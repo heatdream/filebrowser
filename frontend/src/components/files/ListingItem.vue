@@ -951,7 +951,7 @@ export default {
 <style>
 .download-icon {
   cursor: pointer;
-  color: var(--surfaceSecondary);
+  color: var(--textSecondary);
 }
 
 .icon-download {
@@ -963,7 +963,7 @@ export default {
 }
 
 .listing-item.pinned-item {
-  border-color: color-mix(in srgb, var(--primaryColor) 35%, transparent);
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, var(--divider));
 }
 
 /* Ensure items maintain their height while offscreen content is skipped */

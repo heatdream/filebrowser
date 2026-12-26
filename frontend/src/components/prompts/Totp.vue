@@ -199,7 +199,7 @@ export default {
 
 .box__icon i {
   font-size: 10em;
-  color: #40c4ff;
+  color: var(--primaryColor);
 }
 
 .box__center {

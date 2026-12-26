@@ -194,10 +194,15 @@ a.button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1em 0.6em;
-  background: var(--surfaceSecondary);
+  padding: 0.75em 0.5em;
+  background: var(--surfacePrimary);
   border: 1px solid var(--divider);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-md);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.icon-card:hover {
+  background: var(--hoverOverlay);
 }
 
 /* Custom Icon Styling */
@@ -228,14 +233,13 @@ a.button {
   position: absolute;
   top: 0.5em;
   right: 0.5em;
-  background: var(--primaryColor);
-  color: white;
-  padding: 0.25em 0.6em;
-  border-radius: 0.5em;
-  /* Smaller rounded corners consistent with design */
+  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfacePrimary));
+  border: 1px solid color-mix(in srgb, var(--primaryColor) 30%, transparent);
+  color: var(--primaryColor);
+  padding: 0.2em 0.5em;
+  border-radius: var(--radius-sm);
   font-size: 0.7em;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-weight: 500;
 }
 
 /* Empty State */

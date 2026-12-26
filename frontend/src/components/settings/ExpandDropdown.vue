@@ -631,7 +631,7 @@ export default {
 }
 
 .menu-panel {
-  background-color: var(--background);
+  background-color: var(--surfacePrimary);
   padding: 0.5em;
   display: flex;
   flex-direction: column;
@@ -643,16 +643,17 @@ export default {
 
 .expand-dropdown-anchor {
   box-sizing: border-box;
-  border: var(--borderWidth) solid var(--surfaceSecondary);
-  box-shadow: var(--surfaceElevationShadow);
+  border: var(--borderWidth) solid var(--divider);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-1);
   justify-content: center;
   transition:
-    border-bottom-left-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-bottom-right-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-top-left-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-top-right-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-bottom-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-top-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom-left-radius var(--motion-fast) var(--ease-standard),
+    border-bottom-right-radius var(--motion-fast) var(--ease-standard),
+    border-top-left-radius var(--motion-fast) var(--ease-standard),
+    border-top-right-radius var(--motion-fast) var(--ease-standard),
+    border-bottom-color var(--motion-fast) var(--ease-standard),
+    border-top-color var(--motion-fast) var(--ease-standard);
 }
 
 .expand-dropdown--open .expand-dropdown-anchor:not(.expand-upward) {
@@ -660,7 +661,7 @@ export default {
   z-index: 1000;
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
-  border-bottom-color: var(--background);
+  border-bottom-color: var(--surfacePrimary);
 }
 
 .expand-dropdown--open .expand-dropdown-anchor.expand-upward {
@@ -668,8 +669,8 @@ export default {
   z-index: 1000;
   border-top-left-radius: 0 !important;
   border-top-right-radius: 0 !important;
-  border-top-color: var(--background);
-  border-bottom-color: var(--surfaceSecondary);
+  border-top-color: var(--surfacePrimary);
+  border-bottom-color: var(--divider);
 }
 
 .expand-dropdown-anchor--placeholder {
@@ -732,9 +733,7 @@ export default {
 }
 
 .expand-dropdown-trigger:hover:not(:disabled, .expand-dropdown--transparent:not(.expand-dropdown--open) .expand-dropdown-trigger) {
-  width: 98% !important;
-  margin-left: 1% !important;
-  padding-left: 0.5em !important;
+  background-color: var(--hoverOverlay);
 }
 
 .expand-dropdown-overlay {
@@ -754,8 +753,9 @@ export default {
   box-sizing: border-box;
   overflow: hidden;
   width: 100%;
-  background-color: var(--background);
-  border: var(--borderWidth) solid var(--surfaceSecondary);
+  background-color: var(--surfacePrimary);
+  border: var(--borderWidth) solid var(--divider);
+  border-radius: var(--radius-sm);
   padding: 0 0.5em 0.5em;
   justify-content: flex-start;
   align-items: stretch;
@@ -796,7 +796,7 @@ export default {
   padding: 0;
   border-radius: 0;
   transform: rotate(0deg);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .expand-dropdown-trigger.action i {

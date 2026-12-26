@@ -218,12 +218,12 @@ export default {
   gap: 0.75rem;
   padding: 0.35em;
   padding-left: 0.75em;
-  border-radius: var(--borderRadius);
-  transition: background-color 0.15s ease;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
 .tools-access-list > .tool-access-item:hover {
-  background-color: var(--surfaceSecondary);
+  background-color: var(--hoverOverlay);
 }
 
 .tool-access-toggle :deep(.toggle-container--enforceable) {

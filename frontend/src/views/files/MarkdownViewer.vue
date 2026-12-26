@@ -910,11 +910,12 @@ function applyScrollRatio(line: number) {
 }
 
 #markedown-viewer .markdown-content-container {
-  background-color: color-mix(in srgb, var(--surfacePrimary) 75%, transparent);
-  border-radius: var(--borderRadius);
-  padding: 1.2em;
+  background-color: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  padding: 1.25em;
   margin: 0 auto;
-  box-shadow: var(--surfaceElevationShadow);
+  box-shadow: none;
 }
 
 #markedown-viewer .markdown-content,
@@ -950,10 +951,11 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content-container .code-block-wrapper {
   display: flex;
   background-color: var(--background);
-  border-radius: 0.5em;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   margin: 1em 0;
-  font-family: SFMono-Regular, Monaco, Inconsolata, 'Liberation Mono', 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 0.85em;
   line-height: 1.45;
   max-width: 100%;
@@ -963,8 +965,8 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content code:not(pre code) {
   background-color: var(--background);
   padding: 0.25em 0.4em;
-  border-radius: 0.5em;
-  font-family: SFMono-Regular, Monaco, Inconsolata, 'Liberation Mono', 'Courier New', monospace;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
   font-size: 0.85em;
 }
 
@@ -972,26 +974,39 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content kbd {
   background-color: var(--background);
   border: 1px solid var(--divider);
-  border-radius: 0.35em;
+  border-radius: var(--radius-sm);
   padding: 0.1em 0.5em;
-  font-family: SFMono-Regular, Monaco, Inconsolata, 'Liberation Mono', 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 0.85em;
-  box-shadow: inset 0 -2px 0 var(--divider);
+  box-shadow: none;
 }
 
 #markedown-viewer .markdown-content-container .copy-code-button {
   position: absolute;
   top: 0.4em;
   right: 0.3em;
-  border-radius: 0.45em;
-  color: var(--primaryColor);
-  background: var(--background);
+  border-radius: var(--radius-sm);
+  color: var(--textSecondary);
+  background: var(--surfacePrimary);
+  border: 1px solid var(--divider);
   font-size: 0.8em;
   padding: 0.2em 0.4em;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+#markedown-viewer .markdown-content-container .copy-code-button:hover {
+  background: var(--hoverOverlay);
+  color: var(--primaryColor);
+}
+
+#markedown-viewer .markdown-content-container .copy-code-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Line numbers styling */
@@ -1013,7 +1028,9 @@ function applyScrollRatio(line: number) {
   height: 1.45em;
   line-height: 1.45;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
 }
 
 #markedown-viewer .markdown-content-container .line-number:hover {
@@ -1022,9 +1039,9 @@ function applyScrollRatio(line: number) {
 }
 
 #markedown-viewer .markdown-content-container .line-number.active {
-  background-color: color-mix(in srgb, var(--primaryColor) 30%, transparent);
+  background-color: var(--accent-subtle);
   color: var(--primaryColor);
-  border-radius: 0.25em;
+  border-radius: var(--radius-sm);
 }
 
 /* Individual code lines */
@@ -1033,11 +1050,11 @@ function applyScrollRatio(line: number) {
   white-space: pre;
   line-height: 1.45;
   min-height: 1.45em;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
 #markedown-viewer .markdown-content-container .code-line.highlighted {
-  background-color: color-mix(in srgb, var(--primaryColor) 20%, transparent);
+  background-color: var(--accent-subtle);
 }
 
 /* Code content styling */
@@ -1122,7 +1139,7 @@ function applyScrollRatio(line: number) {
 }
 
 #markedown-viewer .markdown-content p {
-  line-height: 1.45;
+  line-height: 1.6;
   margin-bottom: 0.85em;
   margin-top: 0;
   text-wrap: pretty;
@@ -1156,7 +1173,7 @@ function applyScrollRatio(line: number) {
 /* line height for list items and any paragraphs inside the nested lvls */
 #markedown-viewer .markdown-content li,
 #markedown-viewer .markdown-content li p {
-  line-height: 1.5;
+  line-height: 1.6;
   margin-top: 0.25em;
   margin-bottom: 0;
 }
@@ -1178,7 +1195,7 @@ function applyScrollRatio(line: number) {
   height: 1em;
   margin-right: 0.5em;
   border: 1.5px solid var(--divider);
-  border-radius: 0.25em;
+  border-radius: var(--radius-sm);
   vertical-align: middle;
   position: relative;
 }
@@ -1238,10 +1255,10 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content blockquote {
   margin: 1em 0;
   padding: 0.1em 1em;
-  border-left: 0.25em solid var(--primaryColor);
-  background-color: color-mix(in srgb, var(--primaryColor) 8%, transparent);
-  color: color-mix(in srgb, var(--textPrimary) 75%, transparent);
-  border-radius: 0 0.5em 0.5em 0;
+  border-left: 2px solid var(--primaryColor);
+  background-color: var(--accent-subtle);
+  color: var(--textSecondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 #markedown-viewer .markdown-content blockquote blockquote {
@@ -1265,7 +1282,7 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content mark {
   background-color: var(--mark-color, var(--primaryColor));
   color: contrast-color(var(--mark-color, var(--primaryColor)));
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   padding: 0 0.2em;
 }
 

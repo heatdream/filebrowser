@@ -149,21 +149,25 @@ onBeforeUnmount(() => {
 #shelf {
   overflow: hidden visible;
   position: fixed;
-  padding: 0.5em 0.75em 0;
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem) 0;
   z-index: 1000;
   right: 0;
   left: 0;
-  transition: left 0.22s cubic-bezier(0.2, 0, 0, 1);
+  transition: left var(--motion-base, 180ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   box-sizing: border-box;
   height: auto;
   min-height: 0;
   pointer-events: auto;
-  backdrop-filter: blur(5px);
+  background: var(--surfacePrimary);
+  border-bottom: 1px solid var(--divider);
+  box-shadow: var(--elevation-1);
 }
 
 .shelf-slide-enter-active,
 .shelf-slide-leave-active {
-  transition: transform 0.3s ease, opacity 0.3s ease !important;
+  transition:
+    transform var(--motion-base, 180ms) var(--ease-standard, ease),
+    opacity var(--motion-base, 180ms) var(--ease-standard, ease) !important;
 }
 
 .shelf-slide-enter-from,

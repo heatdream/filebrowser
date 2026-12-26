@@ -880,7 +880,7 @@ onBeforeUnmount(() => {
   box-sizing: content-box;
   width: 0.2em;
   margin-left: 1.2em;
-  border-left: 0.05em dotted var(--primaryColor);
+  border-left: 1px solid var(--divider);
 }
 
 .tree-placeholder {
@@ -893,8 +893,8 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   padding: 0.15em 0.3em;
-  border-radius: 0.4em;
-  transition: background-color 0.1s;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--motion-fast) var(--ease-standard);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -907,22 +907,27 @@ onBeforeUnmount(() => {
   color: inherit;
 }
 
+.tree-node:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
 .tree-node.hidden-file {
   opacity: 0.5;
 }
 
 .tree-node:hover {
-  background-color: var(--surfaceSecondary);
+  background-color: var(--hoverOverlay);
 }
 
 .tree-node.current-item {
-  background-color: var(--primaryColor);
-  color: white;
+  background-color: var(--selectedOverlay);
+  color: var(--textPrimary);
 }
 
 .tree-node.context-item,
 .tree-node.drag-over {
-  background-color: color-mix(in srgb, var(--primaryColor) 25%, transparent) !important;
+  background-color: var(--selectedOverlay) !important;
   color: var(--textPrimary);
 }
 
@@ -942,7 +947,7 @@ onBeforeUnmount(() => {
 }
 
 .expand-icon i {
-  transition: transform 0.12s ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .expand-icon i.rotated {
@@ -961,7 +966,7 @@ onBeforeUnmount(() => {
 
 .tree-node.current-item .expand-icon:hover,
 .tree-node.current-item .pinned-indicator {
-  color: white;
+  color: var(--textPrimary);
 }
 
 .node-icon {

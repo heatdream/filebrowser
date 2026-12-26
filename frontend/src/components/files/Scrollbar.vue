@@ -339,7 +339,7 @@ export default {
   width: 2em;
   z-index: 1000;
   pointer-events: none;
-  transition: right 0.25s ease;
+  transition: right var(--motion-fast) var(--ease-standard);
 }
 
 .custom-scrollbar.ready {
@@ -357,24 +357,26 @@ export default {
 .thumb {
   right: -5em;
   display: none;
-  border: var(--borderWidth) solid var(--background);
+  border: var(--borderWidth) solid var(--divider);
   position: fixed;
   top: 4em;
   height: 6em;
-  border-radius: 1em;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   pointer-events: auto;
   touch-action: none;
   justify-content: center;
   align-items: center;
-  transition: right 0.25s ease, opacity 0.2s;
+  transition:
+    right var(--motion-fast) var(--ease-standard),
+    opacity var(--motion-fast) var(--ease-standard);
   z-index: 1001;
 }
 
 .thumb-letters {
   width: 2em;
   height: 2em;
-  border-radius: 3em;
+  border-radius: var(--radius-full);
   color: var(--textPrimary);
   font-size: 1em;
   display: flex;
@@ -388,21 +390,21 @@ export default {
   right: 3em;
   width: 3em;
   height: 2.75em;
-  border-radius: 3em;
+  border-radius: var(--radius-lg);
   font-size: 1em;
   justify-content: center;
   align-items: center;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition: opacity var(--motion-fast) var(--ease-standard);
   position: fixed;
   display: none;
   z-index: 1001;
 }
 
 .thumb, .thumb-section-id {
-  background-color: var(--panel-bg);
-  backdrop-filter: var(--panel-blur);
-  border: var(--borderWidth) solid var(--background);
+  background-color: var(--surfacePrimary);
+  box-shadow: var(--elevation-1);
+  border: var(--borderWidth) solid var(--divider);
 }
 
 .custom-scrollbar.visible .thumb-section-id {

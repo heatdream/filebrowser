@@ -91,7 +91,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 0.5em 0;
-  border-bottom: 1px solid var(--borderColor, #ddd);
+  border-bottom: 1px solid var(--divider);
 }
 
 .passkey-info {
@@ -105,7 +105,7 @@ export default {
 
 .passkey-meta {
   font-size: 0.8em;
-  color: var(--textSecondary, #888);
+  color: var(--textSecondary);
 }
 
 .passkey-last-used::before {
@@ -114,12 +114,12 @@ export default {
 
 .passkey-empty {
   padding: 1em 0;
-  color: var(--textSecondary, #888);
+  color: var(--textSecondary);
   text-align: center;
 }
 
 .description {
-  color: var(--textSecondary, #888);
+  color: var(--textSecondary);
   font-size: 0.9em;
   margin-bottom: 1em;
 }

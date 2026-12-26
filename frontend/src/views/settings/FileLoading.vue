@@ -137,7 +137,7 @@ export default {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 1em;
+  padding: 0.65em 1em;
 }
 
 .settings-number-input div {
@@ -153,7 +153,7 @@ export default {
 }
 
 .item {
-  padding: 1em;
+  padding: 0.65em 1em;
 }
 
 .card-actions {

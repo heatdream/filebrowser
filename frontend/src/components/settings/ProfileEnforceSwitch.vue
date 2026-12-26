@@ -83,63 +83,79 @@ export default {
   padding-right: 0.75em;
   cursor: pointer;
   user-select: none;
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .switch {
   position: relative;
   display: inline-block;
-  padding-right: 4em;
-  height: 34px;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 1.5rem;
+  padding-right: 0;
 }
 
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
+  outline: none;
 }
 
 .slider {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  transition: background-color 0.4s;
-  background-color: gray;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-full);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+  background-color: var(--surfaceSecondary);
 }
 
 .slider::before {
   position: absolute;
   content: "";
-  height: 26px;
-  width: 26px;
-  left: 6px;
-  bottom: 4px;
-  background-color: white;
-  transition: transform 0.4s;
+  height: 1.125rem;
+  width: 1.125rem;
+  left: 0.1875rem;
+  bottom: 0.1875rem;
+  background-color: var(--surfacePrimary);
+  border-radius: var(--radius-full);
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
 }
 
 input:checked + .slider {
   background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+
+input:focus-visible + .slider {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 
 input:checked + .slider::before {
-  transform: translateX(26px);
+  transform: translateX(1rem);
 }
 
 .slider.round {
-  border-radius: 50px;
+  border-radius: var(--radius-full);
 }
 
 .slider.round::before {
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 input:disabled + .slider {
   cursor: not-allowed;
-  background-color: #ccc;
+  background-color: color-mix(in srgb, var(--surfaceSecondary) 70%, var(--divider));
 }
 
 input:disabled:checked + .slider {
-  background-color: #999;
+  background-color: color-mix(in srgb, var(--primaryColor) 45%, var(--surfaceSecondary));
+}
+:global(.dark-mode) .slider::before {
+  background-color: var(--textPrimary);
 }
 </style>

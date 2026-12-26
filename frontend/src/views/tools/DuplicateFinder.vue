@@ -503,12 +503,12 @@ function showDeleteConfirm() {
 }
 
 .error-message {
-  background: #fee;
-  color: var(--dark-red);
-  padding: 1rem;
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--icon-red) 12%, var(--surfacePrimary));
+  color: var(--icon-red);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
   margin-bottom: 1rem;
-  border: 1px solid color-mix(in srgb, var(--red), transparent 60%);
+  border: 1px solid color-mix(in srgb, var(--icon-red) 45%, var(--divider));
 }
 
 .hint {
@@ -520,11 +520,11 @@ function showDeleteConfirm() {
 
 .stats {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   margin-bottom: 1.5rem;
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   background: var(--surfaceSecondary);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
 }
 
 .duplicate-groups {
@@ -537,14 +537,13 @@ function showDeleteConfirm() {
 
 .group-header {
   background: var(--surfaceSecondary);
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   gap: 1rem;
   margin-top: 1.5rem;
   border: 1px solid var(--divider);
-  border-bottom-color: rgb(0 0 0 / 10%);
-  border-radius: var(--borderRadius) var(--borderRadius) 0 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .group-header:first-child {
@@ -575,7 +574,7 @@ function showDeleteConfirm() {
   padding-bottom: 0.3em;
   border: 1px solid var(--divider);
   border-top: 0;
-  border-radius: 0 0 var(--borderRadius) var(--borderRadius);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   overflow: hidden;
 }
 
@@ -583,10 +582,15 @@ function showDeleteConfirm() {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid var(--divider);
   border-top: 0;
   padding: 0.2em 1.2%;
   border-radius: 0;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.file-item-wrapper:hover {
+  background: var(--hoverOverlay);
 }
 
 .file-item-wrapper.deleted {
@@ -615,8 +619,8 @@ function showDeleteConfirm() {
 
 /* Highlight selected items */
 .group-files .listing-item.activebutton {
-  background: var(--primaryColor) !important;
-  color: #fff !important;
+  background: var(--selectedOverlay) !important;
+  color: var(--textPrimary) !important;
 }
 
 .path-text {

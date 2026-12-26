@@ -42,7 +42,7 @@ export default {
 }
 
 .profile-enforceable-field.toggle-container--enforceable {
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .profile-enforceable-field.toggle-container--enforceable :deep(.toggle-row--value.profile-enforceable-field__value--stacked) {

@@ -930,7 +930,7 @@ export default {
   justify-content: center;
   background: var(--background);
   z-index: 10000;
-  transition: opacity 0.1s ease;
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 .transition-loading .spinner {
@@ -982,12 +982,14 @@ export default {
 }
 
 .pdf-wrapper .floating-btn {
-  background: rgb(0 0 0 / 50%);
-  color: white;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: var(--radius-sm);
 }
 
 .pdf-wrapper .floating-btn:hover {
-  background: rgb(0 0 0 / 70%);
+  background: rgb(0 0 0 / 72%);
 }
 
 .preview-buttons {

@@ -1,10 +1,16 @@
 /* Shared settings list rows (profile, prompts, Settings view). */
 .settings-items > .item {
-  padding: 1em;
-  border-radius: var(--borderRadius);
+  padding: 0.65em 1em;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
-.settings-items > .item:hover {
+.settings-items > .item + .item {
+  border-top: 1px solid color-mix(in srgb, var(--divider) 75%, transparent);
+}
+
+.settings-items > .item:hover,
+.settings-items > .item:focus-within {
   background-color: var(--hoverOverlay);
 }
 
@@ -22,6 +28,6 @@
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  min-height: 3.25em;
+  min-height: 2.75em;
   padding: 0;
 }

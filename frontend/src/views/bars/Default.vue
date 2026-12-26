@@ -294,45 +294,58 @@ header button:hover {
 }
 
 header {
-  background-color: var(--panel-bg);
-  backdrop-filter: var(--panel-blur);
+  background-color: var(--surfacePrimary);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--divider);
   color: var(--textPrimary);
+  box-shadow: none;
 }
 
 :deep(.action.nav-toggle-button .line),
 :deep(.action.menu-button),
 :deep(.action.overflow-menu-button) {
-  stroke: #546e7a;
-  color: #546e7a;
+  stroke: var(--textSecondary);
+  color: var(--textSecondary);
+}
+
+:deep(.action.nav-toggle-button:hover .line),
+:deep(.action.menu-button:hover),
+:deep(.action.overflow-menu-button:hover) {
+  stroke: var(--textPrimary);
+  color: var(--textPrimary);
 }
 
 
 .search-bar-container {
   display: flex;
   align-items: center;
-  background-color: color-mix(in srgb, var(--surfaceSecondary) 75%, transparent);
-  border-radius: var(--borderRadius);
-  padding: 0.5em 0.75em;
-  transition: background-color 0.2s ease;
-  gap: 0.5em;
+  background-color: var(--surfaceSecondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0 var(--space-3, 0.75rem);
+  transition:
+    background-color var(--motion-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--motion-fast, 120ms) var(--ease-standard, ease);
+  gap: var(--space-2, 0.5rem);
   min-width: 35em;
   max-width: 300px;
   flex: 1;
-  height: 3em;
+  height: var(--control-height, 2.25rem);
   box-sizing: border-box;
 }
 
 .search-bar-container:hover {
-  filter:brightness(1.15);
+  background-color: color-mix(in srgb, var(--surfaceSecondary) 82%, var(--surfacePrimary));
+  border-color: color-mix(in srgb, var(--primaryColor) 30%, var(--divider));
 }
 
 #search-bar-input {
   background: transparent;
   border: none;
   outline: none;
-  color: rgb(255 255 255 / 90%);
+  color: var(--textPrimary);
   width: 100%;
-  font-size: 0.95em;
+  font-size: var(--text-sm, 0.8125rem);
   user-select: none;
 }
 
@@ -344,12 +357,14 @@ header {
 }
 
 .search-bar-container .material-symbols {
-  font-size: 1.25em;
+  font-size: 1.15em;
+  color: var(--textSecondary);
   user-select: none;
 }
 
 #search-bar-input::placeholder {
-  color: gray;
+  color: var(--textSecondary);
+  opacity: 0.85;
 }
 
 </style>

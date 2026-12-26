@@ -132,6 +132,7 @@ export default {
   position: relative;
   width: 100%;
   height: 100vh;
+  background: var(--background);
 }
 
 .wopi-form {
@@ -151,5 +152,6 @@ export default {
   left: 0;
   right: 0;
   text-align: center;
+  color: var(--textSecondary);
 }
 </style>
